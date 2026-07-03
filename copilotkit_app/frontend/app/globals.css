@@ -1,0 +1,565 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@300;400;500&display=swap");
+
+:root {
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --border: #e3e6ea;
+  --text: #1f2430;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent2: #7c3aed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.app-shell {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 320px;
+  min-width: 320px;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  padding: 18px 16px;
+  color: #374151;
+}
+
+.sidebar h1,
+.sidebar h2,
+.sidebar h3 {
+  color: var(--text);
+}
+
+.main {
+  flex: 1;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar .divider {
+  height: 1px;
+  background: var(--border);
+  margin: 16px 0;
+}
+
+/* ============================================================
+   SIDEBAR HEADER
+   ============================================================ */
+.brand-title {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+.section-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 8px;
+  text-transform: none;
+}
+
+.muted-caption {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Toggle row */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.switch {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  flex: none;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.switch .track {
+  position: absolute;
+  inset: 0;
+  background: #cbd5e1;
+  border-radius: 999px;
+  transition: 0.2s;
+}
+.switch .track::before {
+  content: "";
+  position: absolute;
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  top: 3px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transition: 0.2s;
+}
+.switch input:checked + .track {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+}
+.switch input:checked + .track::before {
+  transform: translateX(18px);
+  background: #fff;
+}
+
+/* Buttons */
+.btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--panel);
+  color: #374151;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.15s;
+  margin-bottom: 8px;
+}
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #f0f5ff;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-danger:hover {
+  border-color: #ef4444;
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.quick-grid .btn {
+  margin-bottom: 0;
+  text-align: center;
+  padding: 9px 8px;
+  font-size: 12px;
+}
+
+/* ============================================================
+   STACK FRAMES / SLOTS  (ported from app.py)
+   ============================================================ */
+.stack-frame {
+  background: #f9fafb;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+}
+.stack-frame-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+.stack-frame-interrupted {
+  border-color: #d97706;
+  opacity: 0.9;
+}
+.stack-frame .frame-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.stack-frame strong {
+  color: var(--text);
+}
+
+.slot-table {
+  width: 100%;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  border-collapse: collapse;
+}
+.slot-table td {
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.slot-key {
+  color: var(--muted);
+}
+.slot-val {
+  color: var(--text);
+}
+.slot-missing {
+  color: #dc2626;
+  font-style: italic;
+}
+
+/* ============================================================
+   BADGES  (ported from app.py)
+   ============================================================ */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: 0.5px;
+}
+.badge-collecting_slots {
+  background: #e7f6ec;
+  color: #1a7f37;
+}
+.badge-interrupted {
+  background: #fdf3e0;
+  color: #b45309;
+}
+.badge-ready {
+  background: #e7f6ec;
+  color: #1a7f37;
+}
+.badge-executing {
+  background: #f0e9fb;
+  color: #7c3aed;
+}
+.badge-completed {
+  background: #e7f6ec;
+  color: #15803d;
+}
+.badge-ask_slot {
+  background: #e7f6ec;
+  color: #1a7f37;
+}
+.badge-execute {
+  background: #f0e9fb;
+  color: #7c3aed;
+}
+.badge-passthrough {
+  background: #e6f0fe;
+  color: #1d4ed8;
+}
+.badge-clarify {
+  background: #fbf6e0;
+  color: #a16207;
+}
+.badge-chitchat,
+.badge-respond,
+.badge-resume,
+.badge-unknown {
+  background: #eef0f3;
+  color: #6b7280;
+}
+
+/* ============================================================
+   COMMAND PILLS  (ported from app.py)
+   ============================================================ */
+.cmd-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 14px;
+  font-size: 11px;
+  font-family: "JetBrains Mono", monospace;
+  margin: 2px 4px 2px 0;
+  font-weight: 500;
+}
+.cmd-StartTask {
+  background: #e6f0fe;
+  color: #1d4ed8;
+  border: 1px solid #c7dbfb;
+}
+.cmd-SetSlot {
+  background: #e7f6ec;
+  color: #1a7f37;
+  border: 1px solid #bce4c8;
+}
+.cmd-Passthrough {
+  background: #e6f0fe;
+  color: #1d4ed8;
+  border: 1px solid #c7dbfb;
+}
+.cmd-FollowUp {
+  background: #f0e9fb;
+  color: #7c3aed;
+  border: 1px solid #ddccf5;
+}
+.cmd-Correction {
+  background: #fdf3e0;
+  color: #b45309;
+  border: 1px solid #f5e2bd;
+}
+.cmd-CancelTask {
+  background: #fdeceb;
+  color: #c4392f;
+  border: 1px solid #f6cfcb;
+}
+.cmd-Clarify {
+  background: #fbf6e0;
+  color: #a16207;
+  border: 1px solid #f0e4b5;
+}
+.cmd-ChitChat,
+.cmd-Resume {
+  background: #eef0f3;
+  color: #6b7280;
+  border: 1px solid #e0e3e8;
+}
+
+/* ============================================================
+   TRACE PANEL
+   ============================================================ */
+.trace {
+  margin: 8px 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.trace > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  user-select: none;
+}
+.trace > summary::-webkit-details-marker {
+  display: none;
+}
+.trace .trace-body {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+}
+.trace .row {
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.debug-box {
+  background: #f6f8fa;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: #15803d;
+  line-height: 1.5;
+  margin-top: 4px;
+  overflow-x: auto;
+}
+
+/* ============================================================
+   WELCOME / QUICK ACTIONS (main area)
+   ============================================================ */
+.welcome {
+  text-align: center;
+  padding: 36px 20px 8px;
+}
+.welcome h2 {
+  font-weight: 700;
+  font-size: 26px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 0 6px;
+}
+.welcome p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 auto;
+  max-width: 640px;
+}
+
+.chat-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 760px;
+  margin: 22px auto 0;
+}
+.chat-quick-actions .btn {
+  margin-bottom: 0;
+  text-align: center;
+  padding: 12px 10px;
+  font-size: 13px;
+}
+@media (max-width: 720px) {
+  .chat-quick-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ============================================================
+   CHAT (CopilotKit overrides)
+   ============================================================ */
+.chat-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  --copilot-kit-background-color: var(--panel);
+  --copilot-kit-secondary-color: #f5f6f8;
+  --copilot-kit-secondary-contrast-color: var(--text);
+  --copilot-kit-primary-color: var(--accent);
+  --copilot-kit-contrast-color: #ffffff;
+  --copilot-kit-separator-color: var(--border);
+  --copilot-kit-muted-color: var(--muted);
+}
+
+.chat-wrap .copilotKitChat {
+  background: var(--panel);
+  height: 100%;
+}
+
+.chat-wrap .copilotKitMessages {
+  background: var(--panel);
+}
+
+.chat-wrap .copilotKitInputContainer textarea,
+.chat-wrap .copilotKitInput {
+  color: var(--text);
+}
+
+/* Markdown rendering inside assistant messages */
+.md table {
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 13px;
+  width: 100%;
+}
+.md th,
+.md td {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  text-align: left;
+}
+.md th {
+  background: #f3f4f6;
+}
+.md code {
+  background: #f3f4f6;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+}
+.md pre {
+  background: #f6f8fa;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  overflow-x: auto;
+}
+.md a {
+  color: var(--accent);
+}
+.md p:first-child {
+  margin-top: 0;
+}
+.md p:last-child {
+  margin-bottom: 0;
+}
+
+.help-text {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.help-text strong {
+  color: #4b5563;
+}
+
+/* ============================================================
+   VISUALIZATION (generative-UI charts)
+   ============================================================ */
+.viz-card {
+  margin: 10px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  padding: 14px 14px 8px;
+}
+.viz-loading {
+  padding: 18px 14px;
+}
+.viz-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.viz-charts {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.viz-charts-split {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 820px) {
+  .viz-charts-split {
+    grid-template-columns: 1fr;
+  }
+}
+.viz-chart {
+  min-width: 0;
+}
+.viz-chart-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  font-family: "JetBrains Mono", monospace;
+  margin-bottom: 6px;
+}

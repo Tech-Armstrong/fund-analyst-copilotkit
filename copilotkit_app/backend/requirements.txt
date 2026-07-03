@@ -1,0 +1,8 @@
+# CopilotKit / AG-UI backend dependencies.
+# Install into the SAME environment that already runs the Streamlit app
+# (it provides langchain, langgraph, neo4j, dspy, etc. used by main.py):
+#   pip install -r copilotkit_app/backend/requirements.txt
+fastapi>=0.115
+uvicorn[standard]>=0.30
+ag-ui-protocol>=0.1.7
+anyio>=4.4

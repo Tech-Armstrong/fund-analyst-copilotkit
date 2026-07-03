@@ -1,0 +1,83 @@
+# ─────────────────────────────────────────────
+# Secrets & environment
+# ─────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ─────────────────────────────────────────────
+# Python
+# ─────────────────────────────────────────────
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+mlruns/
+
+# ─────────────────────────────────────────────
+# Node / Next.js (frontend)
+# ─────────────────────────────────────────────
+node_modules/
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+
+# ─────────────────────────────────────────────
+# Editor / tooling
+# ─────────────────────────────────────────────
+.claude/
+.idea/
+.vscode/
+
+# ─────────────────────────────────────────────
+# Data files & databases (not part of the app)
+# Only whitelist_db_F.db (the SQLite the SQL agent reads) is force-included below.
+# ─────────────────────────────────────────────
+*.csv
+*.json
+*.xlsx
+*.pdf
+*.db
+*.txt
+Factsheets/
+SIF_Factsheet/
+Fund Data DB/
+
+# Standalone / experimental scripts not part of the CopilotKit app
+neo4j_cypher_eval_with_execution_graphchain_baseline.py
+neo4j_portfolio_manager.py
+neo4j_portfolio_manager_test.py
+portfolio_manager_test.py
+bulk_upload_symbol.py
+filter_limited.py
+holding_classifier.py
+read_index_data.py
+FundDataa.py
+FundsData.py
+file2.py
+main2.py
+test.py
+
+# Streamlit UI and stray docs — not part of the CopilotKit app
+app.py
+fund-holdings-analyzer.md
+skills/
+
+# Force-include the small SQLite DB the SQL agent depends on
+!whitelist_db_F.db
+
+# Force-include the backend requirements (excluded above by *.txt)
+!copilotkit_app/backend/requirements.txt
+
+# Force-include frontend config files (excluded above by *.json)
+!copilotkit_app/frontend/package.json
+!copilotkit_app/frontend/package-lock.json
+!copilotkit_app/frontend/tsconfig.json
+
+# Keep the frontend's own gitignore rules intact
+!copilotkit_app/frontend/.gitignore
