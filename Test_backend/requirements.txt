@@ -1,0 +1,21 @@
+# Full dependency set to run Test_backend, including the AG-UI server.
+#   pip install -r Test_backend/requirements.txt
+
+# --- main.py / mcp_oauth.py (the deep agent itself) ---
+python-dotenv>=1.0
+langchain-openai>=0.2
+langchain-mcp-adapters>=0.1
+deepagents>=0.1
+mcp>=1.2
+
+# --- server.py / agent_session.py (AG-UI wrapper) ---
+fastapi>=0.115
+uvicorn[standard]>=0.30
+ag-ui-protocol>=0.1.7
+anyio>=4.4
+
+# --- navstore.py / warmer.py (local month-end NAV store for the Screener) ---
+duckdb>=1.1
+
+# --- trajectory_memory.py (tool-call graph memory, ../agent_trajectory_memory) ---
+relate-db>=1.2.0

@@ -1,121 +1,140 @@
 "use client";
 
-import { useCopilotChat } from "@copilotkit/react-core";
-import { useAppUI, useTraceStore } from "@/components/Providers";
+import Link from "next/link";
+import { useAppUI } from "@/components/Providers";
+import { McpConnectButton } from "@/components/McpConnectButton";
+import { relativeTime } from "@/lib/chats";
+import { openCommandMenu, useShortcutLabel } from "@/components/CommandMenu";
 
-function titleCase(s: string): string {
-  return s.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-}
+/**
+ * `collapsed` / `onCollapsedChange` override the app-wide sidebar state; the
+ * landing page uses them to start as a slim rail without changing how the
+ * chat screen's sidebar was left.
+ */
+export function Sidebar({
+  collapsed,
+  onCollapsedChange,
+}: {
+  collapsed?: boolean;
+  onCollapsedChange?: (v: boolean) => void;
+} = {}) {
+  const { threadId, chats, newChat, openChat, deleteChat, ...ui } = useAppUI();
+  const sidebarCollapsed = collapsed ?? ui.sidebarCollapsed;
+  const setSidebarCollapsed = onCollapsedChange ?? ui.setSidebarCollapsed;
+  const shortcut = useShortcutLabel();
+  const searchTitle = `Search chats (${shortcut})`;
 
-export function Sidebar() {
-  const { showTrace, setShowTrace, newThread } = useAppUI();
-  const { state } = useTraceStore();
-  const { reset } = useCopilotChat();
-
-  const frames = [...(state?.active_frames ?? [])].reverse();
-  const memory = state?.memory ?? {};
-  const completed = state?.completed_count ?? 0;
-
-  const clearConversation = () => {
-    reset();
-    newThread();
+  const remove = async (id: string, title: string) => {
+    if (!window.confirm(`Delete "${title}"? The agent will no longer recall it.`)) return;
+    try {
+      await deleteChat(id);
+    } catch {
+      window.alert("Could not delete the chat - is the backend running?");
+    }
   };
+
+  if (sidebarCollapsed) {
+    return (
+      <aside className="sidebar sidebar-rail">
+        <button
+          className="sidebar-rail-toggle"
+          onClick={() => setSidebarCollapsed(false)}
+          aria-label="Expand sidebar"
+          title="Expand sidebar"
+        >
+          <span className="chev chev-right" aria-hidden="true" />
+        </button>
+        <button
+          className="sidebar-rail-toggle"
+          onClick={newChat}
+          aria-label="New chat"
+          title="New chat"
+        >
+          <span aria-hidden="true">+</span>
+        </button>
+        <button
+          className="sidebar-rail-toggle"
+          onClick={openCommandMenu}
+          aria-label={searchTitle}
+          title={searchTitle}
+        >
+          <span aria-hidden="true">⌕</span>
+        </button>
+      </aside>
+    );
+  }
 
   return (
     <aside className="sidebar">
-      <div>
-        <h2 className="brand-title">Fund Analyst</h2>
-        <p className="brand-sub">CopilotKit + AG-UI &middot; v1.0</p>
+      <div className="sidebar-head">
+        <McpConnectButton compact />
+        <button
+          className="sidebar-collapse-btn"
+          onClick={() => setSidebarCollapsed(true)}
+          aria-label="Collapse sidebar"
+          title="Collapse sidebar"
+        >
+          <span className="chev chev-left" aria-hidden="true" />
+        </button>
       </div>
 
-      <div className="divider" />
-
-      <label className="toggle-row">
-        <span>Show trace panel</span>
-        <span className="switch">
-          <input
-            type="checkbox"
-            checked={showTrace}
-            onChange={(e) => setShowTrace(e.target.checked)}
-          />
-          <span className="track" />
-        </span>
-      </label>
-
-      <div className="divider" />
-
-      <p className="section-label">Dialogue Stack</p>
-      {frames.length > 0 ? (
-        frames.map((frame, i) => {
-          const isTop = i === 0;
-          const icon = isTop ? "●" : frame.status === "interrupted" ? "◐" : "○";
-          const visibleSlots = Object.entries(frame.slots ?? {}).filter(
-            ([k]) => !k.startsWith("_")
-          );
-          return (
-            <div key={i} style={{ marginBottom: 10 }}>
-              <div style={{ fontSize: 13 }}>
-                <span style={{ marginRight: 6 }}>{icon}</span>
-                <strong>{titleCase(frame.task)}</strong>{" "}
-                <span className={`badge badge-${frame.status}`}>
-                  {frame.status}
-                </span>
-              </div>
-              {visibleSlots.length > 0 && (
-                <div className="debug-box">
-                  {visibleSlots.map(([k, v]) => (
-                    <div key={k}>
-                      {k}: {String(v)}
-                    </div>
-                  ))}
-                </div>
-              )}
+      <div className="sidebar-scroll">
+        <div className="sidebar-section">
+          <div className="chats-head">
+            <p className="section-label">Chats</p>
+            <div className="chats-actions">
+              <button className="chats-search" onClick={newChat} title="New chat">
+                <span aria-hidden="true">+</span> New
+              </button>
+              <button className="chats-search" onClick={openCommandMenu} title={searchTitle}>
+                <span aria-hidden="true">⌕</span> Search
+                <kbd>{shortcut}</kbd>
+              </button>
             </div>
-          );
-        })
-      ) : (
-        <p className="muted-caption">Stack is empty — no active tasks</p>
-      )}
-      {completed > 0 && (
-        <p className="muted-caption" style={{ marginTop: 8 }}>
-          Completed: {completed}
-        </p>
-      )}
+          </div>
+          {chats.length === 0 ? (
+            <p className="muted-caption">No chats yet - ask a question to start one.</p>
+          ) : (
+            <ul className="chat-list">
+              {chats.map((c) => (
+                <li key={c.thread_id}>
+                  <div
+                    className={`chat-item ${c.thread_id === threadId ? "chat-item-active" : ""}`}
+                  >
+                    <button
+                      className="chat-item-open"
+                      onClick={() => openChat(c.thread_id)}
+                      title={c.title}
+                      aria-current={c.thread_id === threadId ? "true" : undefined}
+                    >
+                      <span className="chat-item-title">{c.title}</span>
+                      <span className="chat-item-meta">
+                        {relativeTime(c.last_active_ms)} · {c.turns}{" "}
+                        {c.turns === 1 ? "question" : "questions"}
+                      </span>
+                    </button>
+                    <button
+                      className="chat-item-delete"
+                      onClick={() => remove(c.thread_id, c.title)}
+                      aria-label={`Delete chat: ${c.title}`}
+                      title="Delete chat"
+                    >
+                      ×
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
 
-      <div className="divider" />
-
-      <p className="section-label">Memory</p>
-      {memory?.has_memory ? (
-        memory.has_summary ? (
-          <p className="muted-caption">
-            Summarized — {memory.total_messages ?? 0} messages in buffer
-          </p>
-        ) : (memory.total_messages ?? 0) > 0 ? (
-          <p className="muted-caption">
-            {memory.total_messages} messages (no summary yet)
-          </p>
-        ) : (
-          <p className="muted-caption">Empty — no messages yet</p>
-        )
-      ) : (
-        <p className="muted-caption">Not initialized</p>
-      )}
-
-      <div className="divider" />
-
-      <button className="btn btn-danger" onClick={clearConversation}>
-        Clear Conversation
-      </button>
-
-      <div className="divider" />
-
-      <div className="help-text">
-        <strong>Structured flows:</strong> screening, benchmarks, holdings, AUM,
-        overlaps
-        <br />
-        <strong>Open lane:</strong> any MF question passes through to agents
-        <br />
-        <strong>Repairs:</strong> corrections, follow-ups, interruptions
+      <div className="sidebar-foot">
+        <Link href="/screener" className="btn">
+          <span className="qa-icon" aria-hidden="true">⌕</span>
+          Fund Screener
+          <kbd className="btn-kbd">@</kbd>
+        </Link>
       </div>
     </aside>
   );

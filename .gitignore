@@ -68,11 +68,9 @@ app.py
 fund-holdings-analyzer.md
 skills/
 
-# Force-include the small SQLite DB the SQL agent depends on
-!whitelist_db_F.db
-
 # Force-include the backend requirements (excluded above by *.txt)
-!copilotkit_app/backend/requirements.txt
+!Test_backend/requirements.txt
+!agent_trajectory_memory/requirements.txt
 
 # Force-include frontend config files (excluded above by *.json)
 !copilotkit_app/frontend/package.json
@@ -81,3 +79,14 @@ skills/
 
 # Keep the frontend's own gitignore rules intact
 !copilotkit_app/frontend/.gitignore
+
+# trajectory memory graph files
+*.rl
+
+
+Test_backend/research_settings.json
+
+# Logs and local caches
+*.log
+*.duckdb
+*.duckdb.wal

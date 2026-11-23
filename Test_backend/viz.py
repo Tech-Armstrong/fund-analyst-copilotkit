@@ -74,11 +74,13 @@ def _split_name_unit(name: str) -> tuple[str, Optional[str]]:
 
 
 def _guess_chart_type(categories: list, series: list, title: str = "") -> str:
-    """Pick a single chart type: 'bar' for trends/comparisons, 'pie' for shares."""
+    """Pick a single chart type: 'line' for time series, 'pie' for shares,
+    'bar' for comparisons across funds/categories."""
     cats_text = " ".join(str(c) for c in categories)
-    # Time-series / period data is best as bars, never a pie.
+    # Dates / months / quarters: a trend. Lines once there are enough points
+    # to show a shape; a handful of periods still reads better as bars.
     if _TIME_RE.search(cats_text):
-        return "bar"
+        return "line" if len(categories) >= 4 else "bar"
     # A single "part-of-whole" metric (weights, allocation, %) reads well as a pie.
     if len(series) == 1:
         haystack = f"{title} {series[0].get('name', '')}"
@@ -94,6 +96,18 @@ def _split_row(line: str) -> list[str]:
     if line.endswith("|"):
         line = line[:-1]
     return [c.strip() for c in line.split("|")]
+
+
+_MD_INLINE_RE = re.compile(r"(\*\*|__|\*|_|`)(.+?)\1")
+
+
+def _md_plain(text: str) -> str:
+    """'**Fund Name**' -> 'Fund Name' (bold/italic/code markers, links)."""
+    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text or "")
+    prev = None
+    while prev != text:
+        prev, text = text, _MD_INLINE_RE.sub(r"\2", text)
+    return text.strip()
 
 
 def _is_separator(line: str) -> bool:
@@ -114,14 +128,14 @@ def _find_table(lines: list[str]) -> Optional[tuple[list[str], list[list[str]]]]
         if not _is_separator(sep_line):
             continue
 
-        header = _split_row(header_line)
+        header = [_md_plain(c) for c in _split_row(header_line)]
         if len(header) < 2:
             continue
 
         rows: list[list[str]] = []
         j = i + 2
         while j < n and "|" in lines[j] and lines[j].strip():
-            cells = _split_row(lines[j])
+            cells = [_md_plain(c) for c in _split_row(lines[j])]
             # Normalize cell count to the header width.
             if len(cells) < len(header):
                 cells += [""] * (len(header) - len(cells))
@@ -190,9 +204,12 @@ _VIZ_PROMPT = (
     '{"title": "...", "chartType": "bar", "categories": ["..."], '
     '"series": [{"name": "...", "values": [0]}], "valueLabel": "..."}\n'
     "Rules:\n"
-    "- `chartType` must be exactly one of: \"bar\" (trends over time or comparisons across "
-    "categories) or \"pie\" (composition / share of a whole, e.g. holding weights). "
-    "Pick ONE; never use both.\n"
+    "- `chartType` must be exactly one of: \"line\" (a series over time: NAV history, "
+    "rolling returns, quartile ranks by month/quarter), \"bar\" (comparisons across funds, "
+    "categories or a few periods like 1Y/3Y/5Y) or \"pie\" (composition / share of a whole, "
+    "e.g. holding weights). Pick ONE; never use both.\n"
+    "- Several funds, or a fund vs its benchmark, over the same periods: one series per "
+    "fund/index, all sharing the same `categories`.\n"
     "- `categories` and every `series.values` array MUST be the same length and have >= 2 entries.\n"
     "- `values` must be plain numbers (no currency symbols, commas, or % signs).\n"
     "- Order time-series points chronologically (oldest first).\n"
@@ -243,7 +260,7 @@ def _validate_spec(spec) -> Optional[dict]:
 
     chart_type = spec.get("chartType")
     # We only ever show ONE chart, so coerce "both"/missing into a sensible pick.
-    if chart_type not in {"bar", "pie"}:
+    if chart_type not in {"bar", "pie", "line"}:
         chart_type = _guess_chart_type(categories, clean_series, str(spec.get("title") or ""))
     out: dict = {
         "title": str(spec.get("title") or "Visualization"),

@@ -1,20 +1,28 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 import type { AssistantMessageProps } from "@copilotkit/react-ui";
 import { Markdown } from "@copilotkit/react-ui";
-import { useAppUI, useTraceStore } from "@/components/Providers";
-import { TracePanel } from "@/components/TracePanel";
+import { useProgress, useQuestionFor } from "@/components/Providers";
+import { LiveProgress, ProgressSummary } from "@/components/ProgressSteps";
+import { DataTable } from "@/components/DataTable";
+import { questionSlug, splitMarkdownTables } from "@/lib/mdTables";
 
 /**
  * Custom assistant bubble used by <CopilotChat>. Renders the markdown response
- * (tables, code, etc. like Streamlit's st.markdown) and, below it, the Trace
- * panel for that turn (commands / action / dialogue stack / memory).
+ * with its tables as <DataTable>s, followed by any generative UI (charts) for
+ * that turn. While the agent works it shows the tool steps live; afterwards
+ * they collapse into a "Used N tools" line above the answer.
  */
 export function AssistantMessage(props: AssistantMessageProps) {
-  const { message, isCurrentMessage, isLoading, isGenerating } = props;
+  const { message, isLoading, isGenerating, isCurrentMessage } = props;
   const content = message?.content ?? "";
   const messageId = (message as { id?: string } | undefined)?.id;
+  const { live, byMessage } = useProgress();
+  const pinned = messageId ? byMessage[messageId] : undefined;
+  const segments = useMemo(() => splitMarkdownTables(content), [content]);
+  const question = useQuestionFor(messageId);
+  const slug = questionSlug(question);
 
   // Generative UI for this turn (e.g. the `render_visualization` chart tool).
   // With a custom AssistantMessage, CopilotKit no longer renders tool-call
@@ -24,37 +32,56 @@ export function AssistantMessage(props: AssistantMessageProps) {
     props.subComponent ??
     null;
 
-  const { showTrace } = useAppUI();
-  const { snapshots, latest } = useTraceStore();
-
-  // Prefer the snapshot captured for this exact message; fall back to the most
-  // recent snapshot for the message currently being rendered.
-  const snapshot =
-    (messageId && snapshots[messageId]) ||
-    (isCurrentMessage ? latest : null) ||
-    null;
-
   const stillStreaming = isLoading || isGenerating;
 
-  if (!content && !generativeUI && stillStreaming) {
+  // The agent is still working on this (latest, still empty) answer. Keyed on
+  // our own progress state: CopilotKit's isLoading / isGenerating are not set
+  // on this placeholder in this version.
+  const working = !content && (stillStreaming || (isCurrentMessage && !!live?.running));
+
+  if (working) {
     return (
       <div className="copilotKitAssistantMessage">
-        <span className="muted-caption">Thinking…</span>
+        <LiveProgress
+          steps={live?.running ? live.steps : []}
+          plan={live?.running ? live.plan ?? [] : []}
+          mode={live?.running ? live.mode : undefined}
+        />
       </div>
     );
   }
 
   return (
     <div className="copilotKitAssistantMessage">
+      {pinned && (
+        <ProgressSummary
+          steps={pinned.steps}
+          elapsedMs={pinned.elapsedMs}
+          plan={pinned.plan ?? []}
+          mode={pinned.mode}
+        />
+      )}
       {content && (
         <div className="md">
-          <Markdown content={content} />
+          {segments.map((seg, i) =>
+            seg.kind === "table" ? (
+              <DataTable
+                key={i}
+                header={seg.header}
+                rows={seg.rows}
+                fileName={
+                  slug
+                    ? slug + (segments.slice(0, i).some((x) => x.kind === "table") ? `-${segments.slice(0, i + 1).filter((x) => x.kind === "table").length}` : "")
+                    : undefined
+                }
+              />
+            ) : seg.text.trim() ? (
+              <Markdown key={i} content={seg.text} />
+            ) : null
+          )}
         </div>
       )}
       {generativeUI}
-      {showTrace && !stillStreaming && snapshot && (
-        <TracePanel snapshot={snapshot} />
-      )}
     </div>
   );
 }

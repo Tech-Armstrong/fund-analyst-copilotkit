@@ -17,8 +17,9 @@ export const VizSeriesSchema = z.object({
 export const VizSpecSchema = z.object({
   // Optional heading shown above the charts.
   title: z.string().optional(),
-  // Which chart(s) to draw. "both" renders a bar graph + a pie chart.
-  chartType: z.enum(["bar", "pie", "both"]).optional(),
+  // Which chart(s) to draw. "line" for series over time, "both" renders a
+  // bar graph + a pie chart.
+  chartType: z.enum(["bar", "pie", "line", "both"]).optional(),
   // X-axis labels (for bar) / slice labels (for pie). For a time series these
   // are the time periods, e.g. ["Apr", "May", "Jun", ...].
   categories: z.array(z.string()).min(1),
@@ -32,16 +33,21 @@ export const VizSpecSchema = z.object({
 export type VizSeries = z.infer<typeof VizSeriesSchema>;
 export type VizSpec = z.infer<typeof VizSpecSchema>;
 
-// Theme-aligned palette (matches globals.css accent colors).
+// Theme-aligned palette: teal accent first, then steel, amber, rose, violet...
 export const VIZ_COLORS = [
-  "#58a6ff",
-  "#bc8cff",
-  "#3fb950",
-  "#e3b341",
-  "#f85149",
-  "#79c0ff",
-  "#56d364",
-  "#d29922",
-  "#ff7b72",
-  "#a371f7",
+  "#0f7c7b",
+  "#4d6a8f",
+  "#c27a1f",
+  "#b4548a",
+  "#2f8f4e",
+  "#6c5bb5",
+  "#3d8fd1",
+  "#8a6d3b",
+  "#c0453b",
+  "#5f7d7a",
 ];
+
+// Benchmark-like series (an index) are drawn dashed and neutral so the funds
+// stand out against them.
+export const BENCHMARK_RE = /\b(nifty|sensex|index|benchmark|tri|bse|nse)\b/i;
+export const BENCHMARK_COLOR = "#8b94a3";

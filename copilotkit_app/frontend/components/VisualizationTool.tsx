@@ -30,7 +30,7 @@ export function VisualizationTool() {
         name: "chartType",
         type: "string",
         required: false,
-        description: 'One of "bar", "pie", or "both" (default).',
+        description: 'One of "line" (series over time), "bar", "pie", or "both".',
       },
       {
         name: "valueLabel",

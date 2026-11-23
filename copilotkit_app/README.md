@@ -1,86 +1,34 @@
-# Fund Analyst — CopilotKit experiment
+# Fund Analyst — CopilotKit frontend
 
-A Next.js + [CopilotKit](https://copilotkit.ai) frontend for the Mutual Fund
-Analysis Assistant, running **in parallel** to the existing Streamlit app. Both
-UIs talk to the **exact same agent brain** (`ConversationControlLayer` in
-`main.py`), just through different surfaces:
-
-| Surface | URL | How it reaches the agent |
-| --- | --- | --- |
-| Streamlit (existing) | http://localhost:8501 | in-process `ccl.handle_message()` |
-| CopilotKit (new) | http://localhost:3000 | Next.js → `/api/copilotkit` → AG-UI backend |
-| AG-UI backend (new) | http://localhost:8000 | FastAPI wrapping the same CCL |
+A Next.js + CopilotKit UI for one agent: the LangChain **deep agent** with the
+remote mf-mcp tools and trajectory memory, served by `Test_backend/server.py`
+over the [AG-UI](https://docs.ag-ui.com) protocol.
 
 ```
-Browser ──> Next.js (3000) ──> /api/copilotkit (CopilotRuntime + HttpAgent)
-                                      │
-                                      ▼
-                         FastAPI AG-UI server (8000)
-                                      │
-                                      ▼
-              ConversationControlLayer  ◀── shared ──▶  Streamlit (8501)
-              (main.py + conversation_control_layer.py + memory.py)
+Browser (3000) ──▶ /api/copilotkit (CopilotRuntime) ──▶ HttpAgent "deep_agent"
+                                                          │
+                                   Test_backend/server.py (8001), POST /
+                                     deep agent + mf-mcp + trajectory memory
 ```
 
-Nothing in the original project (`app.py`, `main.py`,
-`conversation_control_layer.py`, `memory.py`) was modified.
+## Running (two terminals, from the project root)
 
----
-
-## Folder layout
-
-```
-copilotkit_app/
-├── backend/
-│   ├── agent_session.py     # loads main.py once; one CCL per thread_id
-│   ├── server.py            # FastAPI AG-UI endpoint (POST /)
-│   └── requirements.txt
-└── frontend/
-    ├── app/
-    │   ├── api/copilotkit/route.ts   # CopilotRuntime -> HttpAgent(:8000)
-    │   ├── layout.tsx                # CopilotKit provider + styles
-    │   ├── page.tsx                  # sidebar + chat + welcome
-    │   └── globals.css               # dark "Fund Analyst" theme
-    ├── components/
-    │   ├── Providers.tsx     # CopilotKit provider, thread + trace state
-    │   ├── Sidebar.tsx       # dialogue stack, memory, quick actions, clear
-    │   ├── AssistantMessage.tsx  # markdown response + per-message trace
-    │   └── TracePanel.tsx    # command pills / action badge / stack / memory
-    └── lib/types.ts          # shared types + the 8 quick actions
-```
-
----
-
-## Prerequisites
-
-- The existing project `.venv` (provides `langchain`, `neo4j`, `dspy`, etc.
-  used by `main.py`) and a valid `.env` at the project root.
-- Node.js 18+ and npm.
-
----
-
-## Running (three terminals)
-
-All commands are run from the project root
-(`c:\Users\Armstrong Admin\Downloads\Whitelist_agent`).
-
-### 1. Streamlit (unchanged) — optional, port 8501
+### 1. Backend — port 8001
 
 ```powershell
-.\.venv\Scripts\streamlit run app.py
+cd Test_backend
+..\.venv\Scripts\python -m pip install -r requirements.txt   # first time only
+..\.venv\Scripts\python -m uvicorn server:app --port 8001 --loop asyncio:SelectorEventLoop
 ```
 
-### 2. AG-UI backend — port 8000
+Run a single worker (the default): trajectory memory holds the only
+connection to `agent_memory.rl`. Keep `--loop asyncio:SelectorEventLoop` on
+Windows: with the default proactor loop, one client dropping a connection at
+the wrong moment (`WinError 64`) closes the listening socket and the server
+stops answering while its process stays up. Use the sidebar's **Connect** button the first
+time to complete the MCP OAuth step.
 
-```powershell
-.\.venv\Scripts\python -m pip install -r copilotkit_app\backend\requirements.txt   # first time only
-.\.venv\Scripts\python -m uvicorn server:app --port 8000 --app-dir copilotkit_app\backend
-```
-
-On startup it eagerly imports `main.py` (DB/LLM connections), so the first
-request is fast. Watch the log for `Fund Analyst agent backend ready.`
-
-### 3. CopilotKit frontend — port 3000
+### 2. Frontend — port 3000
 
 ```powershell
 cd copilotkit_app\frontend
@@ -88,33 +36,18 @@ npm install        # first time only
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. Override the backend URL with `DEEP_AGENT_URL`.
 
-> If the frontend can't reach the agent, confirm the backend is on port 8000.
-> The agent URL can be overridden with the `FUND_ANALYST_AGENT_URL` env var
-> when starting Next.js.
+## How it works
 
----
-
-## How the integration works
-
-- **Backend** (`server.py`): implements the [AG-UI](https://docs.ag-ui.com)
-  protocol. Each request carries a `thread_id`; `agent_session.get_ccl()`
-  returns (and caches) one `ConversationControlLayer` per thread, so the
-  dialogue stack and hybrid memory persist across turns — just like Streamlit's
-  `st.session_state`. The blocking `ccl.handle_message()` runs in a worker
-  thread, then the response is streamed back as AG-UI text events. A
-  `STATE_SNAPSHOT` event carries `ccl.get_debug_info()` (commands, action,
-  dialogue stack, memory) to drive the UI panels.
-- **Frontend**: `useCoAgent("fund_analyst")` receives the snapshot and renders
-  the live Dialogue Stack + Memory viewer in the sidebar, plus a per-message
-  Trace panel (a React port of the Streamlit `render_debug_panel`). Quick-action
-  buttons inject the same 8 preset queries as the Streamlit app.
-
-## Known limitations (it's an experiment)
-
-- No token-level streaming: `handle_message()` is synchronous, so the full
-  reply is sent (chunked) once ready.
-- Per-`thread_id` CCL sessions live in memory in a single process (no
-  persistence, not multi-worker safe).
-- No auth — intended for local experimentation only.
+- Each chat has a `thread_id` (a new one per page load or **Clear
+  Conversation**). The backend keys the deep agent's MemorySaver history and
+  the trajectory-memory session on it.
+- Answers stream back as AG-UI text events. A ```` ```chart ```` block in the
+  answer, or a markdown table, becomes a `render_visualization` tool call that
+  the frontend draws.
+- Cross-chat recall ("what did we compare last time?") and recovery after a
+  server restart come from trajectory memory — see
+  `agent_trajectory_memory/README.md`.
+- `/screener` is a separate Fund Screener page backed by the `/screener/*`
+  endpoints of the same server.
