@@ -1,97 +1,115 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+/* Fonts are self-hosted via next/font (app/layout.tsx), exposed as --nf-* variables. */
 
 :root {
-  --bg: #eceff3;
-  --panel: #f9fafb;
+  --bg: #fdfdfd;
+  --panel: #f7f7f5;
   --panel-raised: #ffffff;
-  --border: #dde2e8;
-  --border-strong: #c5ccd6;
-  --text: #171a1f;
-  --muted: #5f6873;
-  --accent: #0f6e6e;
-  --accent-ink: #0a4d4d;
-  --accent-soft: #e1eff0;
-  --accent2: #4d6480;
-  --good: #1a7f37;
-  --good-soft: #e7f6ec;
+  --border: #ebebeb;
+  --border-strong: #d9d9d9;
+  --text: #141414;
+  --muted: #6b6b6b;
+  --accent: #5b79c9;
+  --accent-ink: #3f5aa3;
+  --accent-soft: #e7f0fc;
+  --accent2: #627e4a;
+  --good: #4f7a3a;
+  --good-soft: #eef3e8;
   --warn: #a5680d;
   --warn-soft: #fbf1de;
-  --bad: #b3261e;
-  --bad-soft: #fbe9e7;
+  --bad: #9b4a4a;
+  --bad-soft: #f6e9e9;
   /* Quartile pills — a 4-step scale distinct from good/warn/bad, since
      Q2/Q3 (above/below average) aren't simply "warn". */
-  --q1: #1a7f37;
-  --q1-soft: #e7f6ec;
+  --q1: #4f7a3a;
+  --q1-soft: #eef3e8;
   --q2: #a5680d;
   --q2-soft: #fbf1de;
-  --q3: #b4548a;
-  --q3-soft: #fbe9f3;
-  --q4: #b3261e;
-  --q4-soft: #fbe9e7;
-  --font-display: "Fraunces", "Iowan Old Style", ui-serif, Georgia, serif;
-  --font-body: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
-  /* Figures in table columns: Space Grotesk with tabular numerals, so digits align
-     without the code-editor character a monospace face carries. */
-  --font-data: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --q3: #9b5a85;
+  --q3-soft: #f5eaf1;
+  --q4: #9b4a4a;
+  --q4-soft: #f6e9e9;
+  /* The landing's type (after floo.design): Newsreader headings, Inter text,
+     JetBrains Mono labels. Figures use Inter with tabular numerals. */
+  --font-display: var(--nf-newsreader), "Times New Roman", ui-serif, Georgia, serif;
+  --font-body: var(--nf-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--nf-mono), "SF Mono", ui-monospace, monospace;
+  --font-data: var(--nf-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Assistant launcher: ink button, as on the landing. */
+  --fa-bub-bg: linear-gradient(160deg, #2c2c2c 0%, #141414 100%);
+  --fa-bub-fg: #ffffff;
+  --fa-bub-eye: #141414;
+  --fa-bub-halo: rgba(20, 20, 20, 0.16);
+  --fa-bub-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.45), 0 3px 8px rgba(15, 23, 42, 0.14);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111317;
-    --panel: #171a1f;
-    --panel-raised: #1e2228;
-    --border: #2b3038;
-    --border-strong: #3a414c;
-    --text: #e7eaef;
-    --muted: #98a1ad;
-    --accent: #4fb8ae;
-    --accent-ink: #8fd6cd;
-    --accent-soft: #19302f;
-    --accent2: #8ea7c4;
-    --good: #57c078;
-    --good-soft: #1b2e1f;
+    --bg: #0b0b0f;
+    --panel: #111216;
+    --panel-raised: #17181d;
+    --border: #26272d;
+    --border-strong: #34363d;
+    --text: #f4f4f4;
+    --muted: #9c9c9c;
+    --accent: #91ace9;
+    --accent-ink: #c3d3f5;
+    --accent-soft: #1a2133;
+    --accent2: #a5b98f;
+    --good: #a5b98f;
+    --good-soft: #1e251a;
     --warn: #e0ab52;
     --warn-soft: #332a17;
-    --bad: #e6766c;
-    --bad-soft: #34201d;
-    --q1: #57c078;
-    --q1-soft: #1b2e1f;
+    --bad: #e08a8a;
+    --bad-soft: #2e1d1d;
+    --q1: #a5b98f;
+    --q1-soft: #1e251a;
     --q2: #e0ab52;
     --q2-soft: #332a17;
-    --q3: #dd8ab8;
-    --q3-soft: #35222d;
-    --q4: #e6766c;
-    --q4-soft: #34201d;
+    --q3: #d59cc0;
+    --q3-soft: #2f2029;
+    --q4: #e08a8a;
+    --q4-soft: #2e1d1d;
+    --fa-bub-bg: linear-gradient(160deg, #ffffff 0%, #e2e2e2 100%);
+    --fa-bub-fg: #141414;
+    --fa-bub-eye: #ffffff;
+    --fa-bub-halo: rgba(255, 255, 255, 0.12);
+    --fa-bub-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.7), 0 3px 8px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #111317;
-  --panel: #171a1f;
-  --panel-raised: #1e2228;
-  --border: #2b3038;
-  --border-strong: #3a414c;
-  --text: #e7eaef;
-  --muted: #98a1ad;
-  --accent: #4fb8ae;
-  --accent-ink: #8fd6cd;
-  --accent-soft: #19302f;
-  --accent2: #8ea7c4;
-  --good: #57c078;
-  --good-soft: #1b2e1f;
+  --bg: #0b0b0f;
+  --panel: #111216;
+  --panel-raised: #17181d;
+  --border: #26272d;
+  --border-strong: #34363d;
+  --text: #f4f4f4;
+  --muted: #9c9c9c;
+  --accent: #91ace9;
+  --accent-ink: #c3d3f5;
+  --accent-soft: #1a2133;
+  --accent2: #a5b98f;
+  --good: #a5b98f;
+  --good-soft: #1e251a;
   --warn: #e0ab52;
   --warn-soft: #332a17;
-  --bad: #e6766c;
-  --bad-soft: #34201d;
-  --q1: #57c078;
-  --q1-soft: #1b2e1f;
+  --bad: #e08a8a;
+  --bad-soft: #2e1d1d;
+  --q1: #a5b98f;
+  --q1-soft: #1e251a;
   --q2: #e0ab52;
   --q2-soft: #332a17;
-  --q3: #dd8ab8;
-  --q3-soft: #35222d;
-  --q4: #e6766c;
-  --q4-soft: #34201d;
+  --q3: #d59cc0;
+  --q3-soft: #2f2029;
+  --q4: #e08a8a;
+  --q4-soft: #2e1d1d;
+  --fa-bub-bg: linear-gradient(160deg, #ffffff 0%, #e2e2e2 100%);
+  --fa-bub-fg: #141414;
+  --fa-bub-eye: #ffffff;
+  --fa-bub-halo: rgba(255, 255, 255, 0.12);
+  --fa-bub-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.7), 0 3px 8px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
 }
 
 * {
@@ -113,322 +131,908 @@ body {
 }
 
 /* ============================================================
-   LANDING HERO (pre-first-message)
+   LANDING (pre-first-message)
+   Enterprise product page: calm white space, refined type, one
+   indigo-to-teal accent used sparingly, a premium question bar and
+   a crisp preview of a real answer. Motion plays once on load.
    ============================================================ */
 .landing {
+  --ex-bg: #fbfbfd;
+  --ex-ink: #0a0d14;
+  --ex-text: #1f2430;
+  --ex-mute: #5d6474;
+  --ex-faint: #8b91a0;
+  --ex-line: #e6e8ee;
+  --ex-card: #ffffff;
+  --ex-indigo: #4f46e5;
+  --ex-teal: #0d9488;
+  --ex-bench: #a3a9b7;
+  --ex-border: #dfe2ea;
+  --ex-soft: #f0f1f5;
+  --ex-chrome: #fcfcfe;
+  --ex-chip: rgba(255, 255, 255, 0.85);
+  --ex-btn: #0a0d14;
+  --ex-btn-text: #ffffff;
+  --ex-shadow: rgba(15, 23, 42, 0.12);
+  --ex-sans: var(--nf-inter-tight), var(--font-body);
   position: relative;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 56px 24px;
-  background: var(--paper-ground, var(--panel));
-  overflow: hidden;
+  background: var(--ex-bg);
+  color: var(--ex-text);
+  font-family: var(--ex-sans);
+  overflow-x: hidden;
+  isolation: isolate;
+  -webkit-font-smoothing: antialiased;
   transition: opacity 0.35s ease, transform 0.35s ease;
+}
+:root[data-theme="dark"] .landing {
+  --ex-bg: #0b0d12;
+  --ex-ink: #f4f5f8;
+  --ex-text: #d5d8e0;
+  --ex-mute: #9ca2b2;
+  --ex-faint: #6d7384;
+  --ex-line: #232733;
+  --ex-card: #12151c;
+  --ex-indigo: #8b93ff;
+  --ex-teal: #2dd4bf;
+  --ex-bench: #5d6475;
+  --ex-border: #2a2f3c;
+  --ex-soft: #1b1f29;
+  --ex-chrome: #151922;
+  --ex-chip: rgba(18, 21, 28, 0.85);
+  --ex-btn: #f4f5f8;
+  --ex-btn-text: #0b0d12;
+  --ex-shadow: rgba(0, 0, 0, 0.45);
+  --ex-fc-alpha: 0.7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .landing {
+    --ex-bg: #0b0d12;
+    --ex-ink: #f4f5f8;
+    --ex-text: #d5d8e0;
+    --ex-mute: #9ca2b2;
+    --ex-faint: #6d7384;
+    --ex-line: #232733;
+    --ex-card: #12151c;
+    --ex-indigo: #8b93ff;
+    --ex-teal: #2dd4bf;
+    --ex-bench: #5d6475;
+    --ex-border: #2a2f3c;
+    --ex-soft: #1b1f29;
+    --ex-chrome: #151922;
+    --ex-chip: rgba(18, 21, 28, 0.85);
+    --ex-btn: #f4f5f8;
+    --ex-btn-text: #0b0d12;
+    --ex-shadow: rgba(0, 0, 0, 0.45);
+  --ex-fc-alpha: 0.7;
+  }
 }
 .landing-leaving {
   opacity: 0;
-  transform: translateY(-14px) scale(0.99);
+  transform: translateY(-14px);
   pointer-events: none;
 }
-
-/* Dotted field reading as a NAV curve ridge along the lower half —
-   the subject's own instrument, not generic decorative mountains. */
-.landing-field {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 62%;
-  background-image: radial-gradient(
-    circle at center,
-    color-mix(in srgb, var(--muted) 55%, transparent) 1.15px,
-    transparent 1.15px
-  );
-  background-size: 15px 15px;
-  -webkit-mask-image: radial-gradient(
-      120% 78% at 22% 108%,
-      #000 38%,
-      transparent 62%
-    ),
-    radial-gradient(90% 70% at 72% 116%, #000 34%, transparent 60%);
-  mask-image: radial-gradient(120% 78% at 22% 108%, #000 38%, transparent 62%),
-    radial-gradient(90% 70% at 72% 116%, #000 34%, transparent 60%);
-  opacity: 1;
+.landing ::selection {
+  background: color-mix(in srgb, var(--ex-indigo) 18%, transparent);
 }
 
-.landing-bloom {
-  position: absolute;
-  top: -22%;
-  left: 50%;
-  width: min(1180px, 130%);
-  height: 76%;
-  transform: translateX(-50%);
-  background: radial-gradient(
-    ellipse at 50% 42%,
-    color-mix(in srgb, var(--accent) 18%, transparent) 0%,
-    color-mix(in srgb, var(--accent2) 9%, transparent) 38%,
-    transparent 70%
-  );
-  filter: blur(8px);
+@keyframes ex-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes ex-fade {
+  from {
+    opacity: 0;
+  }
 }
 
-/* Rising / falling dotted column fields flanking the hero — the same dot
-   language as .landing-field, so they read as market data texture. */
-.mascot {
+/* Hero backdrop: faint answer cards floating at the edges of the hero. */
+.ex-field {
   position: absolute;
-  /* Sit against the headline / input band rather than the page floor. */
-  top: 50%;
-  transform: translateY(-46%);
-  height: min(58vh, 430px);
-  width: clamp(230px, 25vw, 380px);
-  pointer-events: none;
-  opacity: 0.9;
   z-index: 0;
+  inset: 0 0 auto 0;
+  height: 760px;
+  pointer-events: none;
 }
-.mascot svg {
-  width: 100%;
-  height: 100%;
+.ex-fc {
+  position: absolute;
+  width: 196px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--ex-card);
+  border: 1px solid var(--ex-line);
+  box-shadow: 0 18px 40px -18px var(--ex-shadow), 0 2px 6px -2px var(--ex-shadow);
+  font-family: var(--ex-sans);
+  color: var(--ex-text);
+  opacity: var(--ex-fc-alpha, 0.62);
+  transform: rotate(var(--rot, 0deg));
+  animation: ex-fc-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.5s + var(--i) * 0.15s);
+}
+.ex-fc-a { --rot: -4deg; left: 4%; top: 300px; }
+.ex-fc-b { --rot: 3deg; left: 6.5%; top: 500px; }
+.ex-fc-c { --rot: 4deg; right: 3.5%; top: 310px; }
+.ex-fc-d { --rot: -3deg; right: 6%; top: 490px; }
+@keyframes ex-fc-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(var(--rot, 0deg));
+  }
+}
+.ex-fc-k {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ex-faint);
+}
+.ex-fc-v {
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--ex-ink);
+  font-variant-numeric: tabular-nums;
+}
+.ex-fc-up {
+  margin-left: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ex-teal);
+}
+.ex-fc-note {
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--ex-mute);
+}
+.ex-fc-bars {
+  margin-top: 10px;
+  display: grid;
+  gap: 6px;
+}
+.ex-fc-bar {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: var(--ex-mute);
+}
+.ex-fc-bar i {
   display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--ex-soft);
 }
-
-.mascot-up {
-  left: 0;
-  color: var(--good);
-  animation: mascot-breathe 14s ease-in-out infinite;
+.ex-fc-bar:first-child i {
+  background: var(--ex-indigo);
 }
-.mascot-down {
-  right: 0;
-  color: var(--bad);
-  animation: mascot-breathe 17s ease-in-out infinite reverse;
+.ex-fc-chart {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
 }
-
-@keyframes mascot-breathe {
-  0%,
-  100% {
-    opacity: 0.78;
-  }
-  50% {
-    opacity: 1;
-  }
+.ex-fc-chart polyline {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
-
-/* Below this width the hero needs the full measure — mascots would crowd
-   the headline and input rather than frame them. */
-@media (max-width: 1100px) {
-  .mascot {
-    display: none;
-  }
+.ex-fc-line { stroke: var(--ex-indigo); }
+.ex-fc-bench { stroke: var(--ex-bench); stroke-dasharray: 3 3; }
+.ex-fc-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+.ex-fc-row .ex-fc-v { margin-top: 0; }
+.ex-fc-venn { width: 64px; flex: none; }
+.ex-fc-venn circle:first-child { fill: var(--ex-indigo); fill-opacity: 0.22; stroke: var(--ex-indigo); }
+.ex-fc-venn circle:last-child { fill: var(--ex-teal); fill-opacity: 0.22; stroke: var(--ex-teal); }
+.ex-fc-li {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ex-mute);
+}
+.ex-fc-li b {
+  font-weight: 600;
+  color: var(--ex-ink);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 1180px) {
+  .ex-field { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mascot-up,
-  .mascot-down {
-    animation: none;
-  }
+  .ex-fc { animation: none; }
 }
 
-.landing-inner {
+/* Keep page content above the backdrop. */
+.ex-nav,
+.ex-hero,
+.ex-stage,
+.ex-caps,
+.ex-foot {
   position: relative;
   z-index: 1;
-  width: 100%;
-  max-width: 780px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
 }
 
-.landing-pill {
+/* --- Nav ---------------------------------------------------------------- */
+.ex-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px clamp(20px, 3vw, 40px);
+  animation: ex-fade 0.6s ease both;
+}
+.ex-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--ex-ink);
+}
+.ex-logo {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 26px;
+  height: 26px;
+  padding: 6px 5px;
+  border-radius: 8px;
+  background: var(--ex-indigo);
+}
+.ex-logo i {
+  flex: 1;
+  border-radius: 1px;
+  background: #fff;
+}
+.ex-logo i:nth-child(1) { height: 45%; opacity: 0.75; }
+.ex-logo i:nth-child(2) { height: 72%; opacity: 0.9; }
+.ex-logo i:nth-child(3) { height: 100%; }
+.ex-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+  color: var(--ex-mute);
+}
+.ex-nav-links a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.ex-nav-links a:hover {
+  color: var(--ex-ink);
+}
+.ex-nav-kbd kbd {
+  margin-left: 4px;
+  padding: 1px 6px;
+  border: 1px solid var(--ex-line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--ex-card);
+  font-family: var(--ex-sans);
+  font-size: 11px;
+  color: var(--ex-mute);
+}
+
+/* Log in / Sign up, right of the theme switch. */
+.ex-auth {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 16px 7px 13px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--panel-raised) 82%, transparent);
-  backdrop-filter: blur(6px);
-  font-family: var(--font-body);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
+  margin-left: -8px;
 }
-.landing-pill-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+.ex-nav-links a.ex-auth-login,
+.ex-nav-links a.ex-auth-signup {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+.ex-nav-links a.ex-auth-login {
+  border: 1px solid var(--ex-line);
+  background: var(--ex-card);
+  color: var(--ex-text);
+}
+.ex-nav-links a.ex-auth-login:hover {
+  border-color: var(--ex-faint);
+  color: var(--ex-ink);
+}
+.ex-nav-links a.ex-auth-signup {
+  border: 1px solid var(--ex-btn);
+  background: var(--ex-btn);
+  color: var(--ex-btn-text);
+}
+.ex-nav-links a.ex-auth-signup:hover {
+  opacity: 0.88;
+  color: var(--ex-btn-text);
 }
 
-.landing-title {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(40px, 7.2vw, 82px);
-  line-height: 1.02;
-  letter-spacing: -0.028em;
-  color: var(--text);
+/* Light/dark switch (also usable outside the landing). */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--ex-line, var(--border));
+  border-radius: 9px;
+  background: var(--ex-card, var(--panel-raised));
+  color: var(--ex-text, var(--text));
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.theme-toggle:hover {
+  border-color: var(--ex-faint, var(--border-strong));
+  color: var(--ex-ink, var(--text));
+}
+.theme-toggle svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --- Hero --------------------------------------------------------------- */
+.ex-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(64px, 12vh, 132px) 24px 0;
+  text-align: center;
+}
+.ex-title {
   margin: 0;
-  text-wrap: balance;
+  font-weight: 600;
+  font-size: clamp(44px, 6.6vw, 92px);
+  line-height: 1;
+  letter-spacing: -0.048em;
+  color: var(--ex-ink);
+  animation: ex-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s both;
 }
-.landing-title-accent {
-  background: linear-gradient(
-    100deg,
-    var(--accent) 0%,
-    var(--accent-ink) 44%,
-    var(--accent2) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: var(--accent);
+.ex-title-accent {
+  color: var(--ex-indigo);
 }
-
-.landing-sub {
-  font-size: 17px;
+.ex-sub {
+  max-width: 590px;
+  margin: 26px 0 0;
+  font-size: 18px;
   line-height: 1.6;
-  color: var(--muted);
-  max-width: 560px;
-  margin: 20px auto 0;
+  color: var(--ex-mute);
   text-wrap: balance;
+  animation: ex-rise 0.9s ease 0.14s both;
 }
 
-.landing-input-card {
+/* Question bar */
+.ex-ask {
   width: 100%;
+  max-width: 700px;
   margin-top: 38px;
-  background: var(--panel-raised);
-  border: 1px solid var(--border-strong);
-  border-radius: 16px;
-  padding: 16px 16px 12px;
-  box-shadow: 0 14px 40px -22px rgba(0, 0, 0, 0.42),
-    0 2px 6px -2px rgba(0, 0, 0, 0.06);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  border: 1px solid var(--ex-border);
+  border-radius: 18px;
+  background: var(--ex-card);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px -12px var(--ex-shadow),
+    0 30px 70px -30px color-mix(in srgb, var(--ex-indigo) 25%, transparent);
   text-align: left;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  animation: ex-rise 0.9s ease 0.22s both;
 }
-.landing-input-card:focus-within {
-  border-color: var(--accent);
-  box-shadow: 0 16px 46px -22px rgba(0, 0, 0, 0.46),
-    0 0 0 3px var(--accent-soft);
+.ex-ask:focus-within {
+  border-color: color-mix(in srgb, var(--ex-indigo) 50%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ex-indigo) 12%, transparent),
+    0 10px 30px -12px var(--ex-shadow);
 }
-
-.landing-textarea {
+.ex-input {
+  display: block;
   width: 100%;
+  padding: 18px 20px 6px;
   border: none;
   outline: none;
   resize: none;
   background: transparent;
-  color: var(--text);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.55;
+  color: var(--ex-ink);
+  font-family: var(--ex-sans);
+  font-size: 17px;
+  line-height: 1.5;
+  field-sizing: content;
+  min-height: 3.2em;
+  max-height: 30vh;
 }
-.landing-textarea::placeholder {
-  color: var(--muted);
-  opacity: 0.75;
+.ex-input::placeholder {
+  color: var(--ex-faint);
 }
-
-.landing-input-foot {
+.ex-ask-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 10px;
+  padding: 8px 10px 10px 20px;
 }
-.landing-hint {
-  font-size: 11px;
-  color: var(--muted);
+.ex-ask-hint {
+  font-size: 12px;
+  color: var(--ex-faint);
 }
-.landing-hint kbd {
-  font-family: var(--font-body);
-  font-size: 10px;
-  border: 1px solid var(--border);
+.ex-ask-hint kbd {
+  padding: 0 5px;
+  border: 1px solid var(--ex-line);
   border-radius: 4px;
-  padding: 1px 5px;
-  background: var(--bg);
-  color: var(--muted);
+  background: var(--ex-bg);
+  font-family: var(--ex-sans);
+  font-size: 11px;
 }
-
-.landing-send {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  border: none;
-  background: var(--accent);
-  color: #fff;
-  cursor: pointer;
-  display: flex;
+.ex-send {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  transition: background 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px 0 18px;
+  border: none;
+  border-radius: 11px;
+  background: var(--ex-btn);
+  color: var(--ex-btn-text);
+  font-family: var(--ex-sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 2px rgba(15, 23, 42, 0.2);
+  transition: background 0.2s ease, opacity 0.2s ease;
 }
-.landing-send:hover:not(:disabled) {
-  background: var(--accent-ink);
-  transform: translateY(-1px);
+.ex-send svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
 }
-.landing-send:disabled {
-  opacity: 0.4;
+.ex-send:hover:not(:disabled) {
+  background: var(--ex-indigo);
+  color: #fff;
+}
+.ex-send:hover:not(:disabled) svg {
+  transform: translateX(2px);
+}
+.ex-send:disabled {
+  opacity: 0.3;
   cursor: not-allowed;
 }
-.landing-send-arrow {
-  width: 9px;
-  height: 9px;
-  border-top: 2px solid currentColor;
-  border-right: 2px solid currentColor;
-  transform: rotate(-45deg) translate(-1px, 1px);
-}
 
-.landing-chips {
+.ex-chips {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin-top: 26px;
+  margin-top: 22px;
+  animation: ex-rise 0.9s ease 0.3s both;
 }
-.landing-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
+.ex-chip {
+  padding: 7px 14px;
+  border: 1px solid var(--ex-line);
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--panel-raised) 78%, transparent);
-  color: var(--muted);
-  font-family: var(--font-body);
-  font-size: 12.5px;
+  background: var(--ex-chip);
+  color: var(--ex-text);
+  font-family: var(--ex-sans);
+  font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
-.landing-chip:hover:not(:disabled) {
-  border-color: var(--accent);
-  color: var(--accent-ink);
-  background: var(--accent-soft);
+.ex-chip:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ex-indigo) 45%, transparent);
+  color: var(--ex-indigo);
 }
-.landing-chip:disabled {
+.ex-chip:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
-.landing-chip-icon {
-  color: var(--accent);
-  font-size: 13px;
+
+/* --- Product preview ---------------------------------------------------- */
+.ex-stage {
+  max-width: 1120px;
+  margin: clamp(64px, 10vh, 104px) auto 0;
+  padding: 0 clamp(16px, 3vw, 40px);
+  perspective: 1600px;
+}
+.ex-frame {
+  padding: 8px;
+  border-radius: 24px;
+  border: 1px solid var(--ex-line);
+  background: var(--ex-soft);
+  box-shadow: 0 50px 100px -40px var(--ex-shadow);
+  transform-origin: 50% 0;
+  animation: ex-tilt 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both;
+}
+@keyframes ex-tilt {
+  from {
+    opacity: 0;
+    transform: rotateX(14deg) translateY(40px);
+  }
+}
+.ex-window {
+  overflow: hidden;
+  border: 1px solid var(--ex-line);
+  border-radius: 17px;
+  background: var(--ex-card);
+}
+.ex-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--ex-line);
+  background: var(--ex-chrome);
+  font-size: 12.5px;
+  color: var(--ex-mute);
+}
+.ex-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+.ex-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ex-line);
+}
+.ex-bar-title {
+  font-weight: 600;
+  color: var(--ex-ink);
+}
+.ex-bar-tag {
+  margin-left: auto;
+  padding: 3px 9px;
+  border: 1px solid var(--ex-line);
+  border-radius: 999px;
+  font-size: 11px;
+}
+.ex-body {
+  padding: 26px clamp(18px, 3vw, 36px) 32px;
+  text-align: left;
 }
 
-@media (max-width: 560px) {
-  .landing-sub {
-    font-size: 15px;
+.ex-q {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ex-ink);
+}
+.ex-q-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ex-soft);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ex-mute);
+}
+.ex-a {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+.ex-a-mark {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 8px 7px;
+  border-radius: 50%;
+  background: var(--ex-indigo);
+}
+.ex-a-mark i {
+  flex: 1;
+  border-radius: 1px;
+  background: #fff;
+}
+.ex-a-mark i:nth-child(1) { height: 45%; }
+.ex-a-mark i:nth-child(2) { height: 72%; }
+.ex-a-mark i:nth-child(3) { height: 100%; }
+.ex-a-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.ex-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ex-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--ex-mute);
+  animation: ex-rise 0.45s ease both;
+  animation-delay: calc(0.75s + var(--i) * 0.18s);
+}
+.ex-steps svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: var(--ex-teal);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ex-summary {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ex-text);
+  animation: ex-rise 0.6s ease 1.45s both;
+}
+.ex-summary strong {
+  color: var(--ex-ink);
+  font-weight: 600;
+}
+
+.ex-result {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 14px;
+  margin-top: 18px;
+}
+.ex-card {
+  border: 1px solid var(--ex-line);
+  border-radius: 14px;
+  padding: 16px 18px;
+  animation: ex-rise 0.7s ease 1.55s both;
+}
+.ex-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ex-ink);
+}
+.ex-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--ex-mute);
+}
+.ex-key::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 2px;
+  vertical-align: -0.5px;
+}
+.ex-key-a::before { background: var(--ex-indigo); }
+.ex-key-b::before { background: var(--ex-teal); }
+.ex-key-c::before { background: var(--ex-bench); }
+.ex-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ex-grid {
+  stroke: var(--ex-soft);
+  stroke-width: 1;
+}
+.ex-area {
+  animation: ex-fade 1s ease 2.6s both;
+}
+.ex-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ex-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) 1.75s forwards;
+}
+.ex-line-a { stroke: var(--ex-indigo); stroke-width: 2.6; }
+.ex-line-b { stroke: var(--ex-teal); }
+.ex-line-c { stroke: var(--ex-bench); stroke-width: 1.6; }
+@keyframes ex-draw {
+  to {
+    stroke-dashoffset: 0;
   }
-  .landing-hint {
+}
+
+.ex-table {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  animation-delay: 1.65s;
+}
+.ex-tr {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 0.8fr 0.7fr;
+  gap: 8px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--ex-soft);
+  font-variant-numeric: tabular-nums;
+  color: var(--ex-text);
+}
+.ex-tr span:not(:first-child) {
+  text-align: right;
+}
+.ex-th {
+  padding-top: 0;
+  border-bottom-color: var(--ex-line);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ex-faint);
+}
+.ex-tr-lead {
+  font-weight: 600;
+  color: var(--ex-ink);
+}
+.ex-tr-lead span:nth-child(2) {
+  color: var(--ex-indigo);
+}
+.ex-exports {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 12px;
+  color: var(--ex-faint);
+}
+.ex-exports > span:first-child {
+  margin-right: 4px;
+}
+.ex-pill {
+  padding: 4px 10px;
+  border: 1px solid var(--ex-line);
+  border-radius: 7px;
+  font-weight: 500;
+  color: var(--ex-text);
+}
+
+/* --- Capabilities ------------------------------------------------------- */
+.ex-caps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1120px;
+  margin: clamp(72px, 11vh, 120px) auto 0;
+  padding: 0 clamp(16px, 3vw, 40px);
+}
+.ex-cap {
+  padding: 4px 28px 0;
+  border-left: 1px solid var(--ex-line);
+}
+.ex-cap:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+.ex-cap-icon {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--ex-indigo);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ex-cap h3 {
+  margin: 16px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ex-ink);
+}
+.ex-cap p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ex-mute);
+}
+
+.ex-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  max-width: 1120px;
+  margin: clamp(64px, 10vh, 104px) auto 0;
+  padding: 22px clamp(16px, 3vw, 40px) 28px;
+  border-top: 1px solid var(--ex-line);
+  font-size: 12.5px;
+  color: var(--ex-faint);
+}
+.ex-foot a {
+  color: var(--ex-ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+.ex-foot a:hover {
+  color: var(--ex-indigo);
+}
+
+/* --- Responsive & motion ------------------------------------------------ */
+@media (max-width: 900px) {
+  .ex-result {
+    grid-template-columns: 1fr;
+  }
+  .ex-caps {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 36px;
+  }
+  .ex-cap:nth-child(3) {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+@media (max-width: 560px) {
+  .ex-nav-kbd,
+  .ex-bar-tag,
+  .ex-ask-hint {
     display: none;
   }
-  .landing-input-foot {
+  .ex-ask-foot {
     justify-content: flex-end;
   }
+  .ex-sub {
+    font-size: 16px;
+  }
+  .ex-caps {
+    grid-template-columns: 1fr;
+  }
+  .ex-cap {
+    border-left: none;
+    padding-left: 0;
+  }
+  .ex-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .landing,
   .landing-leaving {
     transition: none;
     transform: none;
+  }
+  .landing *,
+  .landing *::before {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
   }
 }
 
@@ -3180,12 +3784,15 @@ body {
   max-height: none;
 
   /* v2 only applies its own border and radius from its md: breakpoint
-     (1024px) upward, so state them here for every width. */
-  border: 2px solid var(--border-strong);
-  border-radius: 18px;
+     (1024px) upward, so state them here for every width. Same window as
+     the landing page's assistant. */
+  border: 1px solid var(--cpk-src-border);
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.32),
-    0 4px 12px -4px rgba(0, 0, 0, 0.1);
+  background: var(--cpk-src-raised);
+  color: var(--cpk-src-text);
+  font-family: var(--font-body);
+  box-shadow: 0 30px 70px -30px rgba(15, 20, 30, 0.45), 0 2px 6px rgba(15, 20, 30, 0.06);
 }
 
 /* v1 pins width/height/offsets on `.copilotKitWindow` from 640px up, but
@@ -3197,7 +3804,8 @@ body {
     width: var(--copilot-popup-width);
     height: var(--copilot-popup-height);
     max-width: var(--copilot-popup-max-width);
-    max-height: var(--copilot-popup-max-height);
+    /* Leaves room above the raised window (see the placement rule). */
+    max-height: calc(100dvh - 160px);
     bottom: auto;
     right: auto;
     top: auto;
@@ -3222,32 +3830,46 @@ body {
    --border), so each value is resolved into a local alias first: reading
    and redefining the same name in one block is self-referential and drops
    the declaration. */
-[data-copilot-popup="true"],
-[data-testid="copilot-chat-toggle"] {
+/* The app's colours, resolved once at the root. v2 re-declares its whole
+   token set (light defaults) on EVERY element carrying [data-copilotkit],
+   and only switches to dark under a `.dark` class this app doesn't use —
+   so mapping the tokens on the popup's outer box alone left its insides
+   white in dark mode. Resolving the sources on :root (where data-theme
+   lives) and re-mapping on every v2 element fixes both. */
+:root {
   --cpk-src-accent: var(--accent);
   --cpk-src-accent-ink: var(--accent-ink);
   --cpk-src-accent-soft: var(--accent-soft);
   --cpk-src-bg: var(--bg);
+  --cpk-src-panel: var(--panel);
+  --cpk-src-raised: var(--panel-raised);
+  --cpk-src-text: var(--text);
   --cpk-src-muted: var(--muted);
   --cpk-src-border: var(--border);
-
+  --cpk-src-border-strong: var(--border-strong);
+}
+/* `html` lifts this above v2's own `[data-copilotkit]` rule whatever the
+   stylesheet order. */
+html [data-copilotkit],
+html [data-copilot-popup="true"],
+html [data-testid="copilot-chat-toggle"] {
   --primary: var(--cpk-src-accent);
-  --primary-foreground: #ffffff;
-  --background: var(--panel-raised);
-  --foreground: var(--text);
-  --card: var(--panel-raised);
-  --card-foreground: var(--text);
-  --popover: var(--panel-raised);
-  --popover-foreground: var(--text);
-  --muted: var(--cpk-src-bg);
+  --primary-foreground: var(--cpk-src-bg);
+  --background: var(--cpk-src-raised);
+  --foreground: var(--cpk-src-text);
+  --card: var(--cpk-src-raised);
+  --card-foreground: var(--cpk-src-text);
+  --popover: var(--cpk-src-raised);
+  --popover-foreground: var(--cpk-src-text);
+  --muted: var(--cpk-src-panel);
   --muted-foreground: var(--cpk-src-muted);
   --border: var(--cpk-src-border);
   --input: var(--cpk-src-border);
   --ring: var(--cpk-src-accent);
   --accent: var(--cpk-src-accent-soft);
   --accent-foreground: var(--cpk-src-accent-ink);
-  --secondary: var(--cpk-src-bg);
-  --secondary-foreground: var(--text);
+  --secondary: var(--cpk-src-panel);
+  --secondary-foreground: var(--cpk-src-text);
 }
 
 /* Size comes from CopilotPopup's `width`/`height` props (see
@@ -4395,5 +5017,1623 @@ body {
   from {
     transform: translateY(-4px);
     opacity: 0;
+  }
+}
+
+/* ============================================================
+   ASSISTANT BUBBLE (landing page, bottom-right)
+   ============================================================ */
+.fa-pop {
+  --fa-ink: var(--text);
+  --fa-indigo: var(--accent);
+  --fa-indigo-soft: var(--accent-soft);
+  --copilot-kit-background-color: var(--panel-raised);
+  --copilot-kit-secondary-color: var(--bg);
+  --copilot-kit-secondary-contrast-color: var(--text);
+  --copilot-kit-primary-color: var(--fa-indigo);
+  --copilot-kit-contrast-color: #ffffff;
+  --copilot-kit-separator-color: var(--border);
+  --copilot-kit-muted-color: var(--muted);
+  right: 44px;
+  bottom: 40px;
+  z-index: 60;
+  font-family: var(--font-body);
+}
+:root[data-theme="dark"] .fa-pop {
+  --copilot-kit-contrast-color: #0b0b0f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .fa-pop {
+    --copilot-kit-contrast-color: #0b0b0f;
+  }
+}
+
+/* Launcher: a smiling robot that floats gently so it is easy to spot. */
+.fa-bubble {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  border: none;
+  border-radius: 50%;
+  background: var(--fa-bub-bg);
+  color: var(--fa-bub-fg);
+  cursor: pointer;
+  box-shadow: var(--fa-bub-shadow);
+  /* Delays are on the page's clock (--fa-t0, see BubbleStub.tsx), so the
+     stand-in and the real launcher float in step. */
+  animation: fa-bubble-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) calc(1.2s + var(--fa-t0, 0s)) both,
+    fa-bubble-float 3.6s ease-in-out calc(1.7s + var(--fa-t0, 0s)) infinite;
+}
+/* Soft halo behind the robot. */
+.fa-bubble::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--fa-bub-halo) 0%, transparent 70%);
+  animation: fa-bubble-halo 3.6s ease-in-out calc(1.7s + var(--fa-t0, 0s)) infinite;
+}
+.fa-bubble:hover {
+  animation-play-state: paused;
+  box-shadow: var(--fa-bub-shadow);
+}
+/* Pause (not remove) the animations while open: removing them restarted
+   the delayed entrance on close, hiding the button for a moment. */
+.fa-bubble.open {
+  animation-play-state: paused;
+}
+.fa-bubble.open::before {
+  display: none;
+}
+.fa-bubble:focus-visible {
+  outline: 2px solid var(--fa-indigo);
+  outline-offset: 4px;
+}
+.fa-bubble svg {
+  position: absolute;
+  transition: opacity 0.15s ease, transform 0.25s ease;
+}
+.fa-bubble-bot {
+  width: 38px;
+  height: 38px;
+}
+.fa-bot-head {
+  fill: var(--fa-bub-fg);
+}
+.fa-bot-fill,
+.fa-bot-tip {
+  fill: var(--fa-bub-fg);
+}
+.fa-bot-line {
+  stroke: var(--fa-bub-fg);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.fa-bot-eye {
+  fill: var(--fa-bub-eye);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fa-bot-blink 5s ease-in-out calc(3s + var(--fa-t0, 0s)) infinite;
+}
+.fa-bot-smile {
+  fill: none;
+  stroke: var(--fa-bub-eye);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+.fa-bubble-x {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+.fa-bubble.open .fa-bubble-bot { opacity: 0; transform: rotate(90deg) scale(0.6); }
+.fa-bubble.open .fa-bubble-x { opacity: 1; transform: none; }
+.fa-bubble-label {
+  position: absolute;
+  right: calc(100% + 12px);
+  white-space: nowrap;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.35);
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+.fa-bubble:hover .fa-bubble-label,
+.fa-bubble:focus-visible .fa-bubble-label {
+  opacity: 1;
+  transform: none;
+}
+@keyframes fa-bubble-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.9); }
+}
+@keyframes fa-bubble-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes fa-bubble-halo {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+@keyframes fa-bot-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+/* Window */
+.fa-pop .copilotKitWindow {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px -24px rgba(15, 23, 42, 0.35), 0 4px 14px -6px rgba(15, 23, 42, 0.12);
+}
+@media (min-width: 640px) {
+  .fa-pop .copilotKitWindow {
+    right: 44px;
+    bottom: 116px;
+    margin-bottom: 0;
+    width: 420px;
+    height: min(640px, calc(100vh - 150px));
+    max-height: none;
+  }
+}
+.fa-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 14px 14px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-raised);
+}
+.fa-pop-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.fa-pop-logo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--text);
+}
+.fa-pop-logo svg { width: 16px; height: 16px; fill: var(--bg); }
+.fa-pop-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.fa-pop-status {
+  font-size: 12px;
+  color: var(--muted);
+}
+.fa-pop-status::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--good);
+  vertical-align: 1px;
+}
+.fa-pop-actions {
+  display: flex;
+  gap: 4px;
+}
+.fa-pop-actions button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.fa-pop-actions button:hover {
+  background: var(--fa-indigo-soft);
+  color: var(--text);
+}
+.fa-pop-actions svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fa-pop .copilotKitChat {
+  background: var(--panel-raised);
+}
+.fa-pop .copilotKitMessage {
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.fa-pop .copilotKitInputContainer {
+  border-top: none;
+  padding: 0 14px 14px;
+  background: transparent;
+}
+.fa-pop .copilotKitInput {
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--panel-raised);
+}
+.fa-pop .copilotKitInput:focus-within {
+  border-color: var(--fa-indigo);
+  box-shadow: 0 0 0 3px var(--fa-indigo-soft);
+}
+.fa-pop .copilotKitInputContainer textarea,
+.fa-pop .copilotKitInput {
+  color: var(--text);
+  font-family: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fa-bubble,
+  .fa-bubble::before,
+  .fa-bot-eye { animation: none; }
+}
+
+/* Workspace: back to the landing page (chat continues in the bubble). */
+.home-btn {
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel-raised);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.home-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--panel);
+}
+.home-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ============================================================
+   APP-WIDE: same look as the landing page
+   ============================================================
+   The tokens at the top of this file carry the landing's palette and
+   type to the chat, the Screener and the menus. Headings use Newsreader,
+   which reads best at its book weights rather than bold. */
+.screener-title,
+.weights-title,
+.score-detail-title,
+.journey-title,
+.insight-panel-title,
+.sc-dock-title,
+.cmdk-at {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+body {
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+}
+/* Native checkboxes and selects pick up the theme too. */
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--accent);
+}
+.screener-title {
+  font-size: clamp(34px, 4.4vw, 48px);
+  letter-spacing: -0.045em;
+  color: var(--text);
+}
+.screener-head-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Screener's chat launcher: the same floating robot as the landing. */
+.copilotKitButton[data-testid="copilot-chat-toggle"].fa-v2-toggle {
+  right: 44px;
+  bottom: 40px;
+  width: 62px;
+  height: 62px;
+  border: none;
+  border-radius: 50%;
+  background: var(--fa-bub-bg);
+  color: var(--fa-bub-fg);
+  box-shadow: var(--fa-bub-shadow);
+  animation: fa-bubble-float 3.6s ease-in-out 1s infinite;
+}
+.copilotKitButton[data-testid="copilot-chat-toggle"].fa-v2-toggle:hover {
+  animation-play-state: paused;
+}
+.fa-v2-toggle .fa-bubble-bot {
+  width: 38px;
+  height: 38px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .copilotKitButton[data-testid="copilot-chat-toggle"].fa-v2-toggle { animation: none; }
+}
+
+
+/* ============================================================
+   LANDING: SCROLL STORY (after floo.design's Landing Scroll Story)
+   Floo's type and palette: Newsreader headlines, Inter text,
+   JetBrains Mono labels, paper white and ink with muted blue and
+   olive, frosted glass. Its sky becomes a quiet grid lit softly
+   from below, with fine grain; its grass becomes a frosted mist
+   the answer card rises out of. Positions are on a 1280×820
+   design canvas the script zooms to fit; the script drives motion.
+   ============================================================ */
+.landing.fl {
+  --ex-bg: #fdfdfd;
+  --ex-ink: #141414;
+  --ex-text: #2b2b2b;
+  --ex-mute: #6b6b6b;
+  --ex-faint: #9c9c9c;
+  --ex-line: #ebebeb;
+  --ex-card: #ffffff;
+  --ex-indigo: #5b79c9;
+  --ex-teal: #627e4a;
+  --ex-bench: #bdbdbd;
+  --ex-border: #e4e4e4;
+  --ex-soft: #f4f4f4;
+  --ex-chip: rgba(255, 255, 255, 0.6);
+  --ex-btn: #1e1e1e;
+  --ex-btn-text: #ffffff;
+  --ex-shadow: rgba(30, 50, 70, 0.18);
+  --ex-sans: Inter, system-ui, sans-serif;
+  --fl-serif: var(--nf-newsreader), "Times New Roman", serif;
+  --fl-mono: var(--nf-mono), ui-monospace, monospace;
+  --fl-base: linear-gradient(180deg, #f7f7f5 0%, #f1f3f6 55%, #e9eef6 100%);
+  --fl-glow: rgba(145, 172, 233, 0.55);
+  --fl-warm: rgba(243, 205, 180, 0.35);
+  --fl-gridc: rgba(20, 30, 40, 0.055);
+  --fl-grain: 0.07;
+  --fl-mist: rgba(238, 242, 248, 0.92);
+  --fl-glass: rgba(246, 248, 248, 0.78);
+  --fl-solid: rgba(248, 249, 250, 0.95);
+  --fl-glass-line: rgba(255, 255, 255, 0.9);
+  --fl-tile: rgba(255, 255, 255, 0.92);
+  --fl-glass-shadow: 0 20px 50px -30px rgba(30, 50, 70, 0.35), 0 1px 2px rgba(20, 30, 40, 0.05);
+  overflow: clip; /* hidden would turn this into the sticky stage's scroller */
+  letter-spacing: -0.01em;
+}
+:root[data-theme="dark"] .landing.fl {
+  --ex-bg: #0b0b0f;
+  --ex-ink: #f4f4f4;
+  --ex-text: #d6d6d6;
+  --ex-mute: #9c9c9c;
+  --ex-faint: #6b6b6b;
+  --ex-line: #262626;
+  --ex-card: #151515;
+  --ex-indigo: #91ace9;
+  --ex-teal: #a5b98f;
+  --ex-bench: #555;
+  --ex-border: #2a2a2a;
+  --ex-soft: #1b1b1b;
+  --ex-chip: rgba(21, 21, 21, 0.6);
+  --ex-btn: #f4f4f4;
+  --ex-btn-text: #121212;
+  --ex-shadow: rgba(0, 0, 0, 0.5);
+  --fl-base: linear-gradient(180deg, #0e0f13 0%, #101218 55%, #131826 100%);
+  --fl-glow: rgba(91, 121, 201, 0.4);
+  --fl-warm: rgba(217, 119, 87, 0.08);
+  --fl-gridc: rgba(255, 255, 255, 0.04);
+  --fl-grain: 0.06;
+  --fl-mist: rgba(14, 16, 22, 0.94);
+  --fl-glass: rgba(24, 25, 30, 0.7);
+  --fl-solid: rgba(24, 25, 30, 0.95);
+  --fl-glass-line: rgba(255, 255, 255, 0.08);
+  --fl-tile: rgba(30, 31, 37, 0.9);
+  --fl-glass-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.8), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .landing.fl {
+    --ex-bg: #0b0b0f;
+    --ex-ink: #f4f4f4;
+    --ex-text: #d6d6d6;
+    --ex-mute: #9c9c9c;
+    --ex-faint: #6b6b6b;
+    --ex-line: #262626;
+    --ex-card: #151515;
+    --ex-indigo: #91ace9;
+    --ex-teal: #a5b98f;
+    --ex-bench: #555;
+    --ex-border: #2a2a2a;
+    --ex-soft: #1b1b1b;
+    --ex-chip: rgba(21, 21, 21, 0.6);
+    --ex-btn: #f4f4f4;
+    --ex-btn-text: #121212;
+    --ex-shadow: rgba(0, 0, 0, 0.5);
+    --fl-base: linear-gradient(180deg, #0e0f13 0%, #101218 55%, #131826 100%);
+    --fl-glow: rgba(91, 121, 201, 0.4);
+    --fl-warm: rgba(217, 119, 87, 0.08);
+    --fl-gridc: rgba(255, 255, 255, 0.04);
+    --fl-grain: 0.06;
+    --fl-mist: rgba(14, 16, 22, 0.94);
+    --fl-glass: rgba(24, 25, 30, 0.7);
+  --fl-solid: rgba(24, 25, 30, 0.95);
+    --fl-glass-line: rgba(255, 255, 255, 0.08);
+    --fl-tile: rgba(30, 31, 37, 0.9);
+    --fl-glass-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.8), 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Shared glass surface. Real backdrop blur only on surfaces that stay put;
+   moving ones use a near-solid fill, which looks the same over this calm
+   backdrop and costs nothing to scroll. */
+.fl-card,
+.fl-glass,
+.fl .fl-ask,
+.fl-panel,
+.fl-pill {
+  background: var(--fl-glass);
+  border: 1px solid var(--fl-glass-line);
+  box-shadow: var(--fl-glass-shadow);
+}
+.fl .fl-ask,
+.fl-panel,
+.fl-pill {
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+.fl-card,
+.fl-glass {
+  background: var(--fl-solid);
+}
+.fl-mono,
+.fl-card-chip small,
+.fl-tile-head,
+.fl-you small,
+.fl-msg-who,
+.fl-glass-head em {
+  font-family: var(--fl-mono);
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ex-faint);
+}
+
+/* --- Stage ---------------------------------------------------------------- */
+.fl-story {
+  position: relative;
+  height: 640vh;
+}
+.fl-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+.fl-canvas {
+  position: absolute;
+  width: 1280px;
+  height: 820px;
+  visibility: hidden; /* shown by the script once it has fitted the canvas */
+}
+.fl-canvas > * {
+  position: absolute;
+}
+
+/* --- Scene: base tone, soft light, grid, grain --------------------------- */
+/* Full-bleed: reaches past the design canvas to every edge of the screen
+   (--gx / --gy are the gutters around the canvas, set by the script). */
+.fl-hero {
+  /* 1px past each edge, so rounding in the zoom never leaves a hairline. */
+  left: calc(-1 * var(--gx, 0px) - 1px);
+  top: calc(-1 * var(--gy, 0px) - 1px);
+  width: calc(1282px + 2 * var(--gx, 0px));
+  height: calc(822px + 2 * var(--gy, 0px));
+  overflow: hidden;
+  clip-path: inset(0 0 100% 0); /* opened by the script */
+  background: var(--fl-base);
+}
+.fl-scene,
+.fl-pic-scene {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+}
+.fl-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 55% at 50% 108%, var(--fl-glow) 0%, transparent 70%),
+    radial-gradient(40% 45% at 8% -5%, var(--fl-warm) 0%, transparent 70%),
+    radial-gradient(35% 40% at 96% 10%, color-mix(in srgb, var(--fl-glow) 45%, transparent) 0%, transparent 70%);
+}
+.fl-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--fl-gridc) 1px, transparent 1px),
+    linear-gradient(90deg, var(--fl-gridc) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 35%, transparent 85%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 35%, transparent 85%);
+}
+.fl-grain {
+  position: absolute;
+  inset: 0;
+  opacity: var(--fl-grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+/* The mist the card rises out of: a fade that thickens downwards. */
+.fl-mist {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 250px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--fl-mist) 55%, transparent) 35%,
+    color-mix(in srgb, var(--fl-mist) 90%, transparent) 60%,
+    var(--fl-mist) 85%
+  );
+  pointer-events: none;
+}
+
+/* --- Answer card: a small dashboard ------------------------------------- */
+.fl-card {
+  position: absolute;
+  z-index: 2;
+  /* Centred on the canvas, which sits --gx / --gy inside the hero. */
+  left: calc(231px + var(--gx, 0px));
+  top: calc(599px + var(--gy, 0px));
+  width: 820px;
+  padding: 16px;
+  border-radius: 26px;
+  transform-origin: 50% 0;
+  will-change: transform, opacity;
+}
+.fl-card-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 0 0;
+  margin-bottom: 14px;
+}
+.fl-card-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px 6px 6px;
+  border-radius: 999px;
+  background: var(--fl-tile);
+  box-shadow: 0 1px 2px rgba(20, 30, 40, 0.06);
+}
+.fl-card-chip .ex-logo {
+  width: 30px;
+  height: 30px;
+  padding: 8px 7px;
+  border-radius: 50%;
+}
+.fl-card-chip > span:last-child {
+  display: grid;
+  line-height: 1.25;
+}
+.fl-card-chip b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ex-ink);
+}
+.fl-card-chip small {
+  font-size: 9.5px;
+}
+.fl-card-page {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  color: var(--ex-ink);
+}
+.fl-card-page span {
+  color: var(--ex-faint);
+}
+.fl-card-cols {
+  display: grid;
+  grid-template-columns: 1fr 270px;
+  gap: 10px;
+}
+.fl-card-main {
+  display: grid;
+  gap: 10px;
+}
+.fl-tile {
+  padding: 12px 14px 14px;
+  border-radius: 16px;
+  background: var(--fl-tile);
+  box-shadow: 0 1px 2px rgba(20, 30, 40, 0.05);
+}
+.fl-tile-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.fl-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 10px;
+}
+.fl-kpi b {
+  display: block;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+.fl-kpi small {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--ex-teal);
+}
+.fl-kpi:nth-child(2) small {
+  color: var(--ex-indigo);
+}
+.fl-kpi:nth-child(3) small {
+  color: var(--ex-mute);
+}
+.fl-tone-pos {
+  color: var(--ex-teal);
+}
+.fl-tone-acc {
+  color: var(--ex-indigo);
+}
+.fl-tone-ink {
+  color: var(--ex-ink);
+}
+.fl-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.fl-legend i {
+  width: 8px;
+  height: 2px;
+  margin-left: 6px;
+  border-radius: 1px;
+}
+.fl-k-a {
+  background: var(--ex-indigo);
+}
+.fl-k-b {
+  background: var(--ex-teal);
+}
+.fl-k-c {
+  background: var(--ex-bench);
+}
+.fl-tile-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 10px;
+  overflow: visible;
+}
+.fl-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fl-you,
+.fl-msg {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--ex-soft);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ex-ink);
+}
+.fl-you small {
+  display: block;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+.fl-steps,
+.fl-ticks {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fl-steps li,
+.fl-ticks li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  color: var(--ex-text);
+}
+.fl-ticks li {
+  font-size: 13.5px;
+}
+.fl-steps svg,
+.fl-ticks svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  padding: 3px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ex-teal) 16%, transparent);
+  fill: none;
+  stroke: var(--ex-teal);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fl-summary {
+  margin: auto 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--ex-line);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ex-mute);
+}
+.fl-summary strong,
+.fl-found strong {
+  color: var(--ex-ink);
+  font-weight: 600;
+}
+.fl-gridline {
+  stroke: var(--ex-line);
+  stroke-width: 1;
+}
+.fl-cline {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.fl-cline-a {
+  stroke: var(--ex-indigo);
+  stroke-width: 2.4;
+}
+.fl-cline-b {
+  stroke: var(--ex-teal);
+}
+.fl-cline-c {
+  stroke: var(--ex-bench);
+}
+
+/* --- Nav ----------------------------------------------------------------- */
+.fl-nav {
+  z-index: 5;
+  /* Logo and sign-in sit at the screen's edges, not the canvas's. */
+  left: calc(40px - var(--gx, 0px));
+  right: calc(40px - var(--gx, 0px));
+  top: calc(30px - var(--gy, 0px));
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  opacity: 0;
+}
+.fl .ex-brand {
+  font-family: var(--fl-serif);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.fl .ex-logo {
+  background: var(--ex-btn);
+}
+.fl .ex-logo i {
+  background: var(--ex-btn-text);
+}
+.fl-pill {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% 0;
+  height: 46px;
+  padding: 0 20px; /* the theme switch moved to the right of the nav */
+  border-radius: 14px;
+  gap: 20px;
+}
+.fl-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.fl-pill-btn:hover {
+  color: var(--ex-ink);
+}
+.fl .ex-nav-kbd kbd {
+  border-radius: 6px;
+  background: var(--fl-tile);
+}
+.fl .theme-toggle {
+  border: none;
+  border-radius: 10px;
+  background: var(--ex-btn);
+  color: var(--ex-btn-text);
+}
+.fl .theme-toggle:hover {
+  color: var(--ex-btn-text);
+  opacity: 0.85;
+}
+/* Right of the nav: Get started, then the theme switch. */
+.fl-nav-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.fl-start {
+  height: 40px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--ex-btn);
+  color: var(--ex-btn-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--fl-glass-shadow);
+  transition: opacity 0.2s ease;
+}
+.fl-start:hover {
+  opacity: 0.86;
+}
+.fl-start:focus-visible {
+  outline: 2px solid var(--ex-indigo);
+  outline-offset: 3px;
+}
+/* Beside Get started the switch is a quiet glass square, not a second
+   dark button. */
+.fl .fl-nav-end .theme-toggle {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--fl-glass-line);
+  background: var(--fl-tile);
+  color: var(--ex-ink);
+  box-shadow: var(--fl-glass-shadow);
+}
+.fl .fl-nav-end .theme-toggle:hover {
+  color: var(--ex-ink);
+  opacity: 1;
+  background: var(--ex-card);
+}
+
+/* --- Headline and ask ---------------------------------------------------- */
+.fl-h1,
+.fl-sub,
+.fl-ask,
+.fl-chips,
+.fl-hint,
+.fl-h2 {
+  z-index: 4;
+  will-change: transform, opacity;
+}
+.fl-h1,
+.fl-h2 {
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-family: var(--fl-serif);
+  font-variation-settings: "opsz" 72;
+  font-weight: 450;
+  letter-spacing: -0.05em;
+  color: var(--ex-ink);
+}
+.fl-h1 {
+  top: 150px;
+  font-size: 80px;
+  line-height: 82px;
+}
+.fl-h1 span,
+.fl-h2 span {
+  display: block;
+  opacity: 0;
+}
+.fl-h1-accent {
+  color: var(--ex-mute);
+}
+.fl-sub {
+  left: 340px;
+  width: 600px;
+  top: 334px;
+  margin: 0;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ex-mute);
+  text-wrap: balance;
+  opacity: 0;
+}
+/* The question box as one slim bar. */
+.fl .fl-ask {
+  left: 350px;
+  top: 412px;
+  width: 580px;
+  max-width: none;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  border-radius: 16px;
+  animation: none;
+  opacity: 0;
+}
+.fl .fl-ask:focus-within {
+  border-color: color-mix(in srgb, var(--ex-indigo) 55%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ex-indigo) 14%, transparent), var(--fl-glass-shadow);
+}
+.fl .fl-ask .ex-input {
+  flex: 1;
+  min-height: 0;
+  max-height: 110px;
+  padding: 17px 0 17px 20px;
+  font-size: 15.5px;
+}
+.fl .fl-ask .ex-ask-foot {
+  padding: 7px;
+  align-self: flex-end;
+}
+.fl .fl-ask .ex-ask-hint {
+  display: none;
+}
+.fl .ex-send {
+  height: 42px;
+  border-radius: 11px;
+}
+.fl .fl-chips {
+  left: 240px;
+  right: 240px;
+  top: 494px;
+  margin: 0;
+  gap: 6px;
+  animation: none;
+  opacity: 0;
+}
+.fl .ex-chip {
+  padding: 5px 12px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ex-mute);
+  font-size: 13px;
+}
+.fl .ex-chip:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--fl-glass);
+  color: var(--ex-ink);
+}
+.fl-hint {
+  left: 50%;
+  top: 764px;
+  width: 22px;
+  height: 34px;
+  margin-left: -11px;
+  border: 1.5px solid color-mix(in srgb, var(--ex-ink) 45%, transparent);
+  border-radius: 12px;
+  opacity: 0;
+}
+.fl-hint i {
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 3px;
+  height: 7px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--ex-ink);
+  animation: fl-hint 1.8s ease-in-out infinite;
+}
+@keyframes fl-hint {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(9px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+/* --- Header band headline ------------------------------------------------ */
+.fl-h2 {
+  top: 100px;
+  font-size: 48px;
+  line-height: 52px;
+}
+.fl-h2-soft {
+  color: var(--ex-mute);
+}
+
+/* --- What it does: panel ------------------------------------------------- */
+.fl-panel {
+  z-index: 4;
+  left: 64px;
+  top: 290px;
+  width: 440px;
+  height: 500px;
+  padding: 28px;
+  border-radius: 24px;
+  opacity: 0;
+  pointer-events: none;
+}
+.fl-copies {
+  position: relative;
+  height: 214px;
+}
+.fl-copy {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.fl-copy h3 {
+  margin: 0;
+  font-family: var(--fl-serif);
+  font-size: 34px;
+  font-weight: 450;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  color: var(--ex-ink);
+}
+.fl-copy p {
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ex-mute);
+}
+.fl-cta {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  margin-top: 20px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--ex-btn);
+  color: var(--ex-btn-text);
+  font-family: var(--ex-sans);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.fl-cta:hover:not(:disabled) {
+  opacity: 0.86;
+}
+.fl-cta:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.fl-tabs {
+  display: grid;
+  gap: 4px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ex-line);
+}
+.fl-tab {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 9px 12px 11px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ex-faint);
+  font-family: var(--ex-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.fl-tab b {
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.fl-tab small {
+  font-family: var(--fl-mono);
+  font-size: 10.5px;
+  letter-spacing: 0;
+}
+.fl-tab:hover {
+  color: var(--ex-mute);
+}
+.fl-tab.is-on {
+  background: var(--fl-tile);
+  color: var(--ex-ink);
+}
+.fl-bar {
+  grid-column: 1 / -1;
+  height: 2px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: var(--ex-line);
+  overflow: hidden;
+}
+.fl-bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ex-ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* --- What it does: picture with a glass demo per tab --------------------- */
+.fl-pic {
+  z-index: 3;
+  left: 540px;
+  top: 270px;
+  width: 676px;
+  height: 530px;
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--fl-base);
+  box-shadow: inset 0 0 0 1px var(--fl-gridc);
+  opacity: 0;
+  pointer-events: none;
+}
+.fl-glass {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  top: 64px;
+  padding: 18px 20px 20px;
+  border-radius: 22px;
+  opacity: 0;
+}
+.fl-glass-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ex-ink);
+}
+.fl-row {
+  display: grid;
+  grid-template-columns: 22px 1fr 120px 52px 32px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 4px;
+  border-top: 1px solid var(--ex-line);
+  font-size: 13.5px;
+  color: var(--ex-text);
+}
+.fl-rank {
+  font-family: var(--fl-mono);
+  font-size: 11px;
+  color: var(--ex-faint);
+}
+.fl-row b {
+  font-family: var(--fl-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: right;
+  color: var(--ex-ink);
+}
+.fl-row-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ex-line);
+  overflow: hidden;
+}
+.fl-row-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--ex-indigo);
+}
+.fl-q-pill {
+  justify-self: end;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-family: var(--fl-mono);
+  font-size: 10.5px;
+}
+.fl-q-q1 {
+  background: color-mix(in srgb, var(--ex-teal) 18%, transparent);
+  color: var(--ex-teal);
+}
+.fl-q-q2 {
+  background: color-mix(in srgb, var(--ex-indigo) 16%, transparent);
+  color: var(--ex-indigo);
+}
+.fl-q-q3 {
+  background: var(--ex-soft);
+  color: var(--ex-mute);
+}
+.fl-msg {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13.5px;
+}
+.fl-msg-who {
+  flex: none;
+  text-transform: uppercase;
+}
+.fl-look {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--ex-mute);
+}
+.fl-spin {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ex-line);
+  border-top-color: var(--ex-indigo);
+  border-radius: 50%;
+  animation: fl-spin 0.9s linear infinite;
+}
+@keyframes fl-spin {
+  to { transform: rotate(360deg); }
+}
+.fl-found {
+  margin-top: 14px;
+  padding: 12px 14px 14px;
+  border-radius: 14px;
+  background: var(--fl-tile);
+}
+.fl-found svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.fl-found p {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  color: var(--ex-mute);
+}
+.fl-look-through {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.fl-venn svg {
+  width: 150px;
+  height: auto;
+}
+.fl-venn circle:first-child {
+  fill: color-mix(in srgb, var(--ex-indigo) 22%, transparent);
+  stroke: var(--ex-indigo);
+}
+.fl-venn circle:last-child {
+  fill: color-mix(in srgb, var(--ex-teal) 22%, transparent);
+  stroke: var(--ex-teal);
+}
+.fl-venn b {
+  display: block;
+  margin-top: 10px;
+  font-size: 40px;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--ex-ink);
+}
+.fl-venn small {
+  font-family: var(--fl-mono);
+  font-size: 10.5px;
+  color: var(--ex-faint);
+}
+.fl-secs {
+  display: grid;
+  gap: 14px;
+}
+.fl-sec {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ex-text);
+}
+.fl-sec-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--ex-line);
+  overflow: hidden;
+}
+.fl-sec-bar i {
+  display: block;
+  height: 100%;
+  width: calc(var(--w) * var(--g, 0) * 100%);
+  border-radius: 4px;
+  background: var(--ex-teal);
+}
+.fl-files {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+.fl-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 7px 7px;
+  border-radius: 10px;
+  background: var(--fl-tile);
+  font-family: var(--fl-mono);
+  font-size: 11.5px;
+  color: var(--ex-text);
+}
+.fl-file i {
+  padding: 2px 5px;
+  border-radius: 5px;
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #fff;
+}
+.fl-file-xl {
+  background: #5f8a4f;
+}
+.fl-file-png {
+  background: #5b79c9;
+}
+.fl-toast {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--ex-teal);
+}
+
+/* --- Footer (placeholder) ------------------------------------------------ */
+.fl-footer {
+  position: relative;
+  z-index: 1;
+  padding: 56px clamp(24px, 2.8vw, 56px) 28px;
+  border-top: 1px solid var(--ex-line);
+  color: var(--ex-mute);
+  font-size: 14px;
+}
+.fl-footer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+.fl-footer-brand {
+  max-width: 340px;
+}
+.fl-footer-brand .ex-brand {
+  color: var(--ex-ink);
+}
+.fl-footer-brand p {
+  margin: 14px 0 0;
+  line-height: 1.6;
+}
+.fl-footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, auto));
+  gap: 24px 72px;
+}
+.fl-footer-cols h4 {
+  margin: 0 0 14px;
+  font-family: var(--fl-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ex-faint);
+}
+.fl-footer-cols ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.fl-footer-cols a {
+  color: var(--ex-text);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.fl-footer-cols a:hover {
+  color: var(--ex-ink);
+}
+.fl-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ex-line);
+  padding-right: 96px; /* clear of the floating assistant button */
+  font-size: 12.5px;
+  color: var(--ex-faint);
+}
+@media (max-width: 720px) {
+  .fl-footer-cols {
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+    gap: 24px 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-hint i,
+  .fl-spin {
+    animation: none;
+  }
+}
+
+/* Placeholders while a lazily loaded chunk (chart, chat) arrives. */
+.viz-loading {
+  height: 260px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.chat-loading {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Scheme code beside an ambiguous fund name (SIF share classes share one
+   name; see components/FundName.tsx). */
+.fund-code {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+  white-space: nowrap;
+  vertical-align: 0.12em;
+}
+
+/* ============================================================
+   SCREENER ASSISTANT (CopilotKit v2 popup): same look as the landing's
+   ============================================================
+   v1's stylesheet still paints some of v2's reused class names
+   (copilotKitHeader, copilotKitChat), and v2 hard-codes a few greys with
+   `dark:` variants keyed to a class this app doesn't set. Each rule below
+   hands one of those back to the app's theme. */
+[data-copilot-popup="true"] .copilotKitHeader {
+  padding: 16px 16px 16px 20px;
+  background: var(--cpk-src-raised);
+  color: var(--cpk-src-text);
+  border-bottom: 1px solid var(--cpk-src-border);
+  backdrop-filter: none;
+}
+[data-copilot-popup="true"] .copilotKitHeader [class*="tracking-tight"] {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--cpk-src-text);
+}
+[data-copilot-popup="true"] .copilotKitHeader button {
+  color: var(--cpk-src-muted);
+}
+[data-copilot-popup="true"] .copilotKitHeader button:hover {
+  background: var(--cpk-src-panel);
+  color: var(--cpk-src-text);
+}
+[data-copilot-popup="true"] .copilotKitChat {
+  background: var(--cpk-src-raised);
+  color: var(--cpk-src-text);
+}
+
+/* Empty conversation: a short greeting instead of a blank panel. (v2's own
+   welcome screen is skipped because the app pins a thread id.) */
+[data-copilot-popup="true"] .copilotKitMessages:empty::before,
+[data-copilot-popup="true"] .copilotKitMessages:empty::after {
+  display: block;
+  padding: 0 4px;
+}
+[data-copilot-popup="true"] .copilotKitMessages:empty::before {
+  content: "Ask about these funds";
+  padding-top: 28px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 450;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--cpk-src-text);
+}
+[data-copilot-popup="true"] .copilotKitMessages:empty::after {
+  content: "Compare returns and risk, explain a ranking, or tick a few funds in the table to focus on them.";
+  margin-top: 10px;
+  max-width: 400px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--cpk-src-muted);
+}
+
+/* The message box: one framed field, like the landing's ask bar. */
+[data-copilot-popup="true"] .copilotKitInput[data-testid="copilot-chat-input"] {
+  background: var(--cpk-src-panel);
+  border: 1px solid var(--cpk-src-border);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(15, 20, 30, 0.05);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+[data-copilot-popup="true"] .copilotKitInput[data-testid="copilot-chat-input"]:focus-within {
+  border-color: color-mix(in srgb, var(--cpk-src-accent) 55%, var(--cpk-src-border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cpk-src-accent) 16%, transparent);
+}
+[data-copilot-popup="true"] [data-testid="copilot-chat-input"] textarea {
+  color: var(--cpk-src-text);
+  font-size: 15px;
+}
+html [data-copilot-popup="true"] [data-testid="copilot-chat-input"] textarea::placeholder {
+  color: var(--cpk-src-muted);
+}
+/* Attach (+) and other tool buttons. */
+[data-copilot-popup="true"] [data-testid="copilot-chat-input"] button {
+  color: var(--cpk-src-muted);
+}
+[data-copilot-popup="true"] [data-testid="copilot-chat-input"] button:hover {
+  background: var(--cpk-src-raised);
+  color: var(--cpk-src-text);
+}
+/* Send: the ink button the rest of the app uses. (v2's classes carry a
+   `cpk:` prefix, hence the attribute selector for its grid.) */
+[data-copilot-popup="true"] [data-testid="copilot-chat-input"] [class~="cpk:grid"] > :last-child button {
+  background: var(--fa-bub-bg);
+  color: var(--fa-bub-fg);
+}
+[data-copilot-popup="true"] [data-testid="copilot-chat-input"] [class~="cpk:grid"] > :last-child button:hover {
+  background: var(--fa-bub-bg);
+  color: var(--fa-bub-fg);
+  opacity: 0.85;
+}
+[data-copilot-popup="true"] [data-testid="copilot-chat-input"] [class~="cpk:grid"] > :last-child button:disabled {
+  opacity: 0.35;
+}
+
+/* On wide screens, open above the robot launcher (bottom 40px, 62px tall)
+   with a clear gap, and line up with its right edge. */
+@media (min-width: 1024px) {
+  div:has(> [data-copilot-popup="true"]) {
+    right: 44px;
+    bottom: 120px;
   }
 }

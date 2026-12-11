@@ -113,10 +113,10 @@ const AXIS_COLOR = "#6b7280";
 const GRID_COLOR = "#e5e7eb";
 
 const tooltipStyle = {
-  background: "#ffffff",
-  border: "1px solid #e3e6ea",
+  background: "var(--panel-raised)",
+  border: "1px solid var(--border)",
   borderRadius: 8,
-  color: "#1f2430",
+  color: "var(--text)",
   fontSize: 12,
 } as const;
 

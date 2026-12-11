@@ -17,7 +17,6 @@ import {
   deleteChat as apiDeleteChat,
   listChats,
   loadChatMessages,
-  loadCurrentChat,
   saveCurrentChat,
 } from "@/lib/chats";
 
@@ -258,11 +257,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
     setLive(null); // a run left behind in the old chat must not show here
   }, []);
 
-  // Reopen the chat that was open before the reload, then load the list.
+  // Every visit starts on a fresh chat, so the site opens on the landing
+  // page; earlier chats stay one click away in Past chats (Ctrl/Cmd+K).
+  // (Reopening the last chat here sent returning visitors straight into it.)
   useEffect(() => {
-    const saved = loadCurrentChat();
-    if (saved) setThreadId(saved);
-    else saveCurrentChat(threadId); // first visit: remember this chat too
+    saveCurrentChat(threadId);
     refreshChats();
     // Mount only: `threadId` here is the initial id.
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -4,11 +4,14 @@
 .env
 .env.*
 !.env.example
+# Local MCP config (holds API keys)
+.mcp.json
 
 # ─────────────────────────────────────────────
 # Python
 # ─────────────────────────────────────────────
 .venv/
+venv/
 __pycache__/
 *.py[cod]
 *.egg-info/

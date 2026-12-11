@@ -1,7 +1,9 @@
 "use client";
 
+import { FundName, fundLabel } from "@/components/FundName";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { ScreenerChat } from "@/components/ScreenerChat";
 import { BenchmarkPicker } from "@/components/BenchmarkPicker";
 import { DownloadButton } from "@/components/DownloadButton";
@@ -696,7 +698,7 @@ export default function ScreenerPage() {
     const rows: SheetSpec["rows"] = quartileFunds.map((f) => {
       const row: SheetSpec["rows"][number] = {
         rank: f.rank ?? null,
-        fund: f.scheme_name,
+        fund: fundLabel(f.scheme_name, f.scheme_code),
         house: f.fund_house ?? "",
         ...(isCustom ? { cat: f.category ?? "" } : {}),
       };
@@ -759,6 +761,9 @@ export default function ScreenerPage() {
           <p className="screener-sub">
             Ranked category data, straight from the live NAV snapshot.
           </p>
+        </div>
+        <div className="screener-head-tools">
+          <ThemeToggle />
         </div>
       </header>
 
@@ -1189,11 +1194,11 @@ export default function ScreenerPage() {
                       id={`pick-${r.scheme_code}`}
                       checked={selected.includes(String(r.scheme_code))}
                       onChange={() => toggle(String(r.scheme_code))}
-                      aria-label={`Select ${r.scheme_name}`}
+                      aria-label={`Select ${fundLabel(r.scheme_name, r.scheme_code)}`}
                     />
                   </td>
                   <td className="col-rank">{i + 1}</td>
-                  <td className="col-name">{r.scheme_name}</td>
+                  <td className="col-name"><FundName name={r.scheme_name} code={r.scheme_code} /></td>
                   <td className="col-house">{r.fund_house ?? "—"}</td>
                   <td
                     className={`num ${(r.return_pct ?? 0) >= 0 ? "pos" : "neg"}`}
@@ -1252,11 +1257,11 @@ export default function ScreenerPage() {
                       id={`pick-risk-${r.scheme_code}`}
                       checked={selected.includes(String(r.scheme_code))}
                       onChange={() => toggle(String(r.scheme_code))}
-                      aria-label={`Select ${r.scheme_name ?? r.scheme_code}`}
+                      aria-label={`Select ${fundLabel(r.scheme_name, r.scheme_code)}`}
                     />
                   </td>
                   <td className="col-rank">{i + 1}</td>
-                  <td className="col-name">{r.scheme_name ?? r.scheme_code}</td>
+                  <td className="col-name"><FundName name={r.scheme_name} code={r.scheme_code} /></td>
                   <td className="col-house">{r.fund_house ?? "—"}</td>
                   <td
                     className={`num ${(r.sharpe_ratio ?? 0) >= 0 ? "pos" : "neg"}`}
@@ -1714,7 +1719,7 @@ function ScorecardRowView({
             onClick={onExpand}
             title="Show how this score was built"
           >
-            {fund.scheme_name}
+            <FundName name={fund.scheme_name} code={fund.scheme_code} />
           </button>
           {/* A fund missing some metric is scored on what it has; say so
               rather than letting it look like a like-for-like comparison. */}
@@ -1748,7 +1753,7 @@ function ScorecardRowView({
           <td colSpan={colSpan}>
             <div className="score-detail">
               <div className="score-detail-title">
-                How {fund.scheme_name}&apos;s {fund.score?.toFixed(1)} was built
+                How {fundLabel(fund.scheme_name, fund.scheme_code)}&apos;s {fund.score?.toFixed(1)} was built
               </div>
               <table className="score-detail-table">
                 <thead>
@@ -1988,7 +1993,7 @@ function QuartileHistoryTable({
                 id={`pick-quartile-${f.scheme_code}`}
                 checked={selected.includes(String(f.scheme_code))}
                 onChange={() => onToggle(String(f.scheme_code))}
-                aria-label={`Select ${f.scheme_name}`}
+                aria-label={`Select ${fundLabel(f.scheme_name, f.scheme_code)}`}
               />
             </td>
             <td className="col-rank">{f.rank ?? "—"}</td>
@@ -1996,10 +2001,10 @@ function QuartileHistoryTable({
               <button
                 type="button"
                 className="fund-name-link"
-                onClick={() => onFundClick(f.scheme_code, f.scheme_name)}
+                onClick={() => onFundClick(f.scheme_code, fundLabel(f.scheme_name, f.scheme_code))}
                 title="See this fund's quartile trend"
               >
-                {f.scheme_name}
+                <FundName name={f.scheme_name} code={f.scheme_code} />
               </button>
             </td>
             {showCategory && (
@@ -2279,7 +2284,7 @@ function useExtraQuartileInsights(insights: QuartileInsights | null) {
         const q1cnt = f.history.filter((q) => q === 1).length;
         return {
           code: f.scheme_code,
-          name: f.scheme_name,
+          name: fundLabel(f.scheme_name, f.scheme_code),
           history: f.history,
           value: valid.length > 0 ? q1cnt / valid.length : 0,
           total: valid.length,
@@ -2308,7 +2313,7 @@ function useExtraQuartileInsights(insights: QuartileInsights | null) {
         const { past, recent } = splitWindow(f.history);
         return {
           code: f.scheme_code,
-          name: f.scheme_name,
+          name: fundLabel(f.scheme_name, f.scheme_code),
           history: f.history,
           pastLen: past.length,
           qualifies:
@@ -2327,7 +2332,7 @@ function useExtraQuartileInsights(insights: QuartileInsights | null) {
         const { past, recent } = splitWindow(f.history);
         return {
           code: f.scheme_code,
-          name: f.scheme_name,
+          name: fundLabel(f.scheme_name, f.scheme_code),
           history: f.history,
           pastLen: past.length,
           qualifies:
@@ -2583,9 +2588,9 @@ function ConsistentRow({
         <button
           type="button"
           className="fund-name-link"
-          onClick={() => onFundClick(entry.scheme_code, entry.scheme_name)}
+          onClick={() => onFundClick(entry.scheme_code, fundLabel(entry.scheme_name, entry.scheme_code))}
         >
-          {entry.scheme_name}
+          <FundName name={entry.scheme_name} code={entry.scheme_code} />
         </button>
         <div className="insight-stats">
           <span>
@@ -2623,9 +2628,9 @@ function VolatileRow({
         <button
           type="button"
           className="fund-name-link"
-          onClick={() => onFundClick(entry.scheme_code, entry.scheme_name)}
+          onClick={() => onFundClick(entry.scheme_code, fundLabel(entry.scheme_name, entry.scheme_code))}
         >
-          {entry.scheme_name}
+          <FundName name={entry.scheme_name} code={entry.scheme_code} />
         </button>
         <div className="insight-stats">
           <span>
@@ -2800,9 +2805,9 @@ function ExtremeTable({
                   <button
                     type="button"
                     className="fund-name-link"
-                    onClick={() => onFundClick(entry.scheme_code, entry.scheme_name)}
+                    onClick={() => onFundClick(entry.scheme_code, fundLabel(entry.scheme_name, entry.scheme_code))}
                   >
-                    {entry.scheme_name}
+                    <FundName name={entry.scheme_name} code={entry.scheme_code} />
                   </button>
                   <HistoryStrip history={entry.history} />
                 </td>

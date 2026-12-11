@@ -14,6 +14,7 @@
 // fast later one, so each request checks it is still the current one before
 // setting state.
 
+import { FundName, fundLabel } from "@/components/FundName";
 import { useEffect, useRef, useState } from "react";
 import { BACKEND_URL, CUSTOM_BASKET_MAX } from "@/lib/screener";
 import type { FundSearchHit } from "@/lib/screener";
@@ -158,7 +159,7 @@ export function FundBasketPicker({
                   disabled={already}
                   onClick={() => add(h)}
                 >
-                  <span className="basket-result-name">{h.scheme_name}</span>
+                  <span className="basket-result-name"><FundName name={h.scheme_name} code={h.scheme_code} /></span>
                   <span className="basket-result-meta">
                     {h.fund_house ?? "—"} · {h.category ?? "—"}
                     {already && " · already added"}
@@ -178,12 +179,12 @@ export function FundBasketPicker({
               className={`basket-chip${
                 pending.includes(f.scheme_code) && loading ? " is-pending" : ""
               }`}
-              title={`${f.scheme_name} · ${f.category ?? "—"}`}
+              title={`${fundLabel(f.scheme_name, f.scheme_code)} · ${f.category ?? "—"}`}
             >
-              {f.scheme_name}
+              <FundName name={f.scheme_name} code={f.scheme_code} />
               <button
                 type="button"
-                aria-label={`Remove ${f.scheme_name}`}
+                aria-label={`Remove ${fundLabel(f.scheme_name, f.scheme_code)}`}
                 onClick={() => onRemove(f.scheme_code)}
               >
                 ×

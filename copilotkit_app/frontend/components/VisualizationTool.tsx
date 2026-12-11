@@ -1,7 +1,7 @@
 "use client";
 
 import { useRenderToolCall } from "@copilotkit/react-core";
-import { Visualization } from "@/components/Visualization";
+import { Visualization } from "@/components/LazyVisualization";
 import { VizSpecSchema } from "@/lib/viz";
 
 /**

@@ -33,17 +33,18 @@ export const VizSpecSchema = z.object({
 export type VizSeries = z.infer<typeof VizSeriesSchema>;
 export type VizSpec = z.infer<typeof VizSpecSchema>;
 
-// Theme-aligned palette: teal accent first, then steel, amber, rose, violet...
+// Theme-aligned palette (the landing's): muted blue first, then olive,
+// amber, rose, violet... readable on both the light and dark surfaces.
 export const VIZ_COLORS = [
-  "#0f7c7b",
-  "#4d6a8f",
+  "#5b79c9",
+  "#6f8f52",
   "#c27a1f",
   "#b4548a",
-  "#2f8f4e",
-  "#6c5bb5",
+  "#7a6bc4",
   "#3d8fd1",
+  "#0f7c7b",
   "#8a6d3b",
-  "#c0453b",
+  "#b85450",
   "#5f7d7a",
 ];
 
